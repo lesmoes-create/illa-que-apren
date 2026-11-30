@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creador de rúbriques · Illa que aprèn · CEP de Formentera</title>
+<meta name="description" content="Eina per crear rúbriques d'avaluació: dimensions, nivells i pesos propis, amb descàrrega en Word, Excel o CSV. Sense registre i sense desar cap dada. CEP de Formentera.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0E1B38;--navy:#12306B;--grey:#3F4F73;--line:#D5DBE8;--bg:#F6F8FC;--gold:#F2B705}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Barlow',system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.4}
+header{background:#fff;border-bottom:1px solid var(--line);padding:18px 24px}
+header .eye{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--navy)}
+header h1{margin:2px 0 4px;font-family:'Barlow Condensed',Georgia,serif;font-size:32px;color:var(--navy);line-height:1.1}
+header p{margin:0;color:var(--grey);font-size:14px;max-width:760px}
+main{display:grid;grid-template-columns:minmax(320px,430px) minmax(0,1fr);gap:20px;padding:20px 24px;align-items:start}
+@media(max-width:980px){main{grid-template-columns:1fr}}
+section.panel{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px}
+h2{font-size:15px;margin:0 0 10px;color:var(--navy)}
+label{display:block;font-size:12px;font-weight:600;color:var(--grey);margin:8px 0 3px}
+input[type=text],input[type=number],textarea,select{width:100%;font:inherit;font-size:14px;padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink)}
+textarea{resize:vertical;min-height:54px}
+input:focus,textarea:focus,select:focus,button:focus-visible{outline:2px solid var(--navy);outline-offset:1px}
+.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}
+.dim{border:1px solid var(--line);border-left-width:8px;border-radius:8px;padding:10px 12px;margin:12px 0;background:#fff}
+.dim .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.dim .top strong{font-size:13px}
+button{font:inherit;font-size:13px;font-weight:600;border-radius:7px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);padding:6px 11px;cursor:pointer}
+button.pri{background:var(--navy);color:#fff}
+button.sm{padding:3px 8px;font-size:12px}
+button:disabled{opacity:.4;cursor:default}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.note{font-size:12px;color:var(--grey);margin:8px 0 0}
+.warn{background:#FFF1BD;border-radius:6px;padding:6px 9px;font-size:12px;margin-top:8px;display:none}
+.msg{font-size:12.5px;margin-top:8px;min-height:18px;color:var(--grey)}
+.prev{position:sticky;top:12px;overflow:auto}
+.sheet{min-width:760px}
+.sheet h3{margin:0;font-family:'Barlow Condensed',Georgia,serif;font-size:28px;color:var(--navy);line-height:1.1}
+.sheet .eyeb{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--navy);min-height:14px}
+.grid{display:grid;grid-template-columns:150px repeat(4,minmax(0,1fr));gap:3px;margin-top:10px}
+.grid>div{padding:8px 10px;font-size:13px}
+.hd{background:#0E1B38;color:#fff}.hd small{display:block;font-size:11px;font-weight:500}.hd b{font-size:13px}
+.lab b{font-family:'Barlow Condensed',Georgia,serif;font-size:16px;display:block;line-height:1.15}
+.lab span{font-size:11px;font-weight:700}
+.cell{display:flex;flex-direction:column;justify-content:space-between;gap:6px;min-height:70px}
+.cell .p{font-size:12px;font-weight:700}
+.foot{margin-top:10px;font-size:12px;color:var(--grey)}
+.empty{color:#7A86A3;font-style:italic}
+</style>
+</head>
+<body>
+<div style="background:#004B99;color:#fff;font:500 14px Barlow,Arial,sans-serif;padding:8px 24px"><a href="../../index.html#eines" style="color:#fff">&larr; Illa que aprèn · Eines</a></div>
+<header>
+<div class="eye">CEP de Formentera · Eina per al professorat</div>
+<h1>Creador de rúbriques</h1>
+<p>Escriu les dimensions i els descriptors, tria un color per a cada dimensió i descarrega la rúbrica en Word, Excel o CSV. Pesos i nivells són decisió vostra: l'eina només fa la puntuació (pes × nivell ÷ 4) i la maqueta.</p>
+</header>
+<main>
+<section class="panel" id="ed" aria-label="Editor"></section>
+<section class="panel prev" aria-label="Vista prèvia"><h2>Vista prèvia</h2><div id="pv"></div></section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+/* Nucli pur: model, punts i generadors de fitxers. Sense DOM. */
+(function (root) {
+  const PALETTES = [
+    { id: 'blau', nom: 'Blau', d: '12306B', t: ['F1F4FA', 'DCE6F5', 'C3D5EE', 'A8C2E6'] },
+    { id: 'verd', nom: 'Verd', d: '1E5B3A', t: ['EFF6F1', 'D5EADB', 'B7DBC3', '94C8A8'] },
+    { id: 'violeta', nom: 'Violeta', d: '4B2A85', t: ['F4F0FA', 'E2D8F2', 'CDBCE8', 'B49CDB'] },
+    { id: 'taronja', nom: 'Taronja', d: '9A4A0B', t: ['FFF4E8', 'FFE0BF', 'FFCB94', 'F7B167'] },
+    { id: 'rosa', nom: 'Rosa', d: '8F2557', t: ['FBEFF4', 'F5D5E4', 'EDB8D1', 'E29BBD'] },
+    { id: 'turquesa', nom: 'Turquesa', d: '0F6B6B', t: ['EBF6F6', 'CFE8E8', 'AFD8D8', '8CC6C6'] },
+    { id: 'carmesi', nom: 'Carmesí', d: 'A32A2A', t: ['FCEFEF', 'F6D3D3', 'EEB2B2', 'E48F8F'] },
+    { id: 'gris', nom: 'Gris', d: '3C4650', t: ['F3F4F6', 'E1E4E8', 'CCD1D7', 'B3BAC3'] },
+  ];
+  const pal = (id) => PALETTES.find((p) => p.id === id) || PALETTES[0];
+  const NIVELLS = ['En inici', 'En procés', 'Assolit', 'Assolit amb autonomia'];
+
+  const buida = () => ({
+    titol: 'Rúbrica nova', centre: '', subtitol: '',
+    nivells: NIVELLS.slice(),
+    dims: [{ nom: '', pes: 2, ref: '', color: 'blau', descs: ['', '', '', ''] }],
+  });
+
+  const exemple = () => ({
+    titol: "Rúbrica d'escriptura en català",
+    centre: 'CEIP Sant Ferran de ses Roques', subtitol: 'FeC 355 · Primer cicle · Esborrany per al claustre',
+    nivells: NIVELLS.slice(),
+    dims: [
+      { nom: 'Grafies i fonemes', pes: 2, ref: 'CA 5.1', color: 'blau', descs: ['Confon moltes grafies i fonemes i necessita ajuda constant.', 'Relaciona grafies i fonemes en paraules conegudes, amb errors en les noves.', 'Relaciona correctament grafies i fonemes en la majoria de paraules.', 'Ho fa correctament també en paraules noves, sense ajuda.'] },
+      { nom: 'Puntuació i majúscules', pes: 2, ref: 'CA 5.1 i 9.2', color: 'verd', descs: ['No usa punt ni majúscules, o només amb model davant.', 'Posa punt o majúscula a vegades, amb recordatori.', "Usa majúscula a l'inici, després de punt i en noms propis, i el punt, gairebé sempre.", "Ho fa amb regularitat i inicia l'ús de la coma, l'admiració i la interrogació."] },
+      { nom: 'Presentació', pes: 2, ref: 'CA 5.1', color: 'violeta', descs: ['El text és difícil de llegir o desordenat.', 'Es llegeix amb esforç: espais, línies o marges irregulars.', 'Presentació clara, neta i ordenada.', 'Presentació clara, neta i ordenada, i la cuida per iniciativa pròpia.'] },
+      { nom: 'Producció a partir de pautes', pes: 3, ref: 'CA 5.1', color: 'taronja', descs: ['No arriba a produir un text, o només còpia.', 'Produeix frases soltes seguint la pauta amb ajuda.', 'Produeix un text coherent que segueix la pauta i comunica el que es demana.', 'El text és coherent, comunica amb claredat i va més enllà de la pauta.'] },
+      { nom: 'Revisió acompanyada', pes: 1, ref: 'CA 5.1 i 9.2', color: 'rosa', descs: ['No revisa.', 'Revisa només si el mestre li ho indica pas a pas.', 'Revisa amb una pauta i corregeix algun error.', 'Revisa i corregeix amb la pauta i en proposa de pròpia.'] },
+    ],
+  });
+
+  const num = (v) => { const n = parseFloat(String(v).replace(',', '.')); return isFinite(n) && n >= 0 ? n : 0; };
+  const fmt = (n) => String(Math.round(n * 100) / 100).replace('.', ',');
+  const punts = (pes) => [1, 2, 3, 4].map((i) => (num(pes) * i) / 4);
+  const total = (m) => m.dims.reduce((s, d) => s + num(d.pes), 0);
+
+  /* normalitza dades carregades d'un fitxer: mai es fia del que arriba */
+  function neteja(x) {
+    const m = buida();
+    const s = (v, n) => (typeof v === 'string' ? v : '').slice(0, n);
+    m.titol = s(x && x.titol, 200) || m.titol; m.centre = s(x && x.centre, 200); m.subtitol = s(x && x.subtitol, 300);
+    if (x && Array.isArray(x.nivells) && x.nivells.length === 4) m.nivells = x.nivells.map((v, i) => s(v, 60) || NIVELLS[i]);
+    const ds = x && Array.isArray(x.dims) ? x.dims.slice(0, 12) : [];
+    m.dims = ds.map((d) => ({
+      nom: s(d && d.nom, 120), pes: num(d && d.pes), ref: s(d && d.ref, 80),
+      color: PALETTES.some((p) => p.id === (d && d.color)) ? d.color : 'blau',
+      descs: [0, 1, 2, 3].map((i) => s(d && Array.isArray(d.descs) ? d.descs[i] : '', 600)),
+    }));
+    if (!m.dims.length) m.dims = buida().dims;
+    return m;
+  }
+
+  function files(m) {
+    const cap = ['Dimensió', 'Pes', 'Referent'];
+    m.nivells.forEach((n, i) => { cap.push(`Nivell ${i + 1} · ${n}`, `Punts nivell ${i + 1}`); });
+    const rows = [cap];
+    m.dims.forEach((d) => {
+      const p = punts(d.pes); const r = [d.nom, num(d.pes), d.ref];
+      d.descs.forEach((t, i) => { r.push(t, p[i]); });
+      rows.push(r);
+    });
+    rows.push([], ['Total', total(m)]);
+    return rows;
+  }
+
+  function csv(m) {
+    const q = (v) => '"' + String(v).replace(/"/g, '""') + '"';
+    const f = (v) => (typeof v === 'number' ? '"' + String(v).replace('.', ',') + '"' : q(v));
+    return '﻿' + files(m).map((r) => r.map(f).join(';')).join('\r\n');
+  }
+
+  function xlsx(XLSX, m) {
+    const ws = XLSX.utils.aoa_to_sheet(files(m));
+    ws['!cols'] = [{ wch: 28 }, { wch: 6 }, { wch: 16 }, ...[0, 1, 2, 3].flatMap(() => [{ wch: 46 }, { wch: 10 }])];
+    const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Rúbrica');
+    return XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
+  }
+
+  function docxDoc(D, m) {
+    const { Document, Paragraph, TextRun, Table, TableRow, TableCell, WidthType, ShadingType, BorderStyle, PageOrientation, VerticalAlign } = D;
+    const INK = '0E1B38', GREY = '3F4F73', F = 'Arial', W = 15110;
+    const w = { style: BorderStyle.SINGLE, size: 12, color: 'FFFFFF' }; const b = { top: w, bottom: w, left: w, right: w };
+    const run = (t, o = {}) => new TextRun({ text: t, font: F, size: o.size || 20, bold: o.bold, color: o.color || INK });
+    const para = (c, o = {}) => new Paragraph({ children: Array.isArray(c) ? c : [c], spacing: { before: o.before || 0, after: o.after || 0 } });
+    const cell = (ps, fill, width, v) => new TableCell({ width: { size: width, type: WidthType.DXA }, borders: b, shading: { fill, type: ShadingType.CLEAR, color: 'auto' }, verticalAlign: v || VerticalAlign.TOP, margins: { top: 80, bottom: 80, left: 120, right: 120 }, children: ps });
+    const c0 = 2402, cw = 3177;
+    const head = new TableRow({ tableHeader: true, cantSplit: true, children: [
+      cell([para(run('Dimensió', { bold: true, color: 'FFFFFF', size: 22 }))], INK, c0, VerticalAlign.CENTER),
+      ...m.nivells.map((n, i) => cell([para(run(`Nivell ${i + 1}`, { color: 'FFFFFF', size: 18 })), para(run(n, { bold: true, color: 'FFFFFF', size: 22 }))], INK, cw, VerticalAlign.CENTER)),
+    ] });
+    const body = m.dims.map((d) => {
+      const P = pal(d.color); const p = punts(d.pes);
+      return new TableRow({ cantSplit: true, children: [
+        cell([para(run(d.nom || ' ', { bold: true, color: 'FFFFFF', size: 26 }), { after: 60 }), para([run(`Pes ${fmt(num(d.pes))}`, { bold: true, color: 'FFFFFF', size: 18 }), run(d.ref ? '   ' + d.ref : '', { bold: true, color: 'FFFFFF', size: 18 })])], P.d, c0, VerticalAlign.CENTER),
+        ...d.descs.map((t, i) => cell([para(run(t || ' ', { size: 20 }), { after: 80 }), para([run(fmt(p[i]) + ' p', { bold: true, color: P.d, size: 19 }), run('      ○', { color: P.d, size: 22 })])], P.t[i], cw)),
+      ] });
+    });
+    const table = new Table({ width: { size: W, type: WidthType.DXA }, columnWidths: [c0, cw, cw, cw, cw], rows: [head, ...body] });
+    const line = (l, n) => [run(l + ' ', { bold: true, color: '12306B', size: 18 }), run('_'.repeat(n), { color: '12306B', size: 18 }), run('     ')];
+    const kids = [
+      para(run([m.centre, m.subtitol].filter(Boolean).join(' · ').toUpperCase() || ' ', { bold: true, color: '12306B', size: 18 }), { after: 40 }),
+      para(run(m.titol || 'Rúbrica', { bold: true, color: '12306B', size: 52 }), { after: 100 }),
+      para([...line('Alumne/a', 30), ...line('Grup', 8), ...line('Data', 12)], { after: 140 }),
+      table,
+      para(run(`Punts de cada dimensió = pes × nivell ÷ 4. Puntuació màxima: ${fmt(total(m))}.`, { size: 18, color: GREY }), { before: 140, after: 100 }),
+      para([run('Total ', { bold: true, color: '12306B', size: 22 }), run(`________  / ${fmt(total(m))}`, { bold: true, color: '12306B', size: 22 }), run('        Resultat:  ', { bold: true, color: '12306B', size: 20 }), run('○ IN     ○ SU     ○ BÉ     ○ NT     ○ EX', { bold: true, color: '12306B', size: 22 })]),
+    ];
+    return new Document({ creator: 'CEP de Formentera', title: m.titol || 'Rúbrica', styles: { default: { document: { run: { font: F, size: 20 } } } },
+      sections: [{ properties: { page: { size: { width: 11906, height: 16838, orientation: PageOrientation.LANDSCAPE }, margin: { top: 864, bottom: 864, left: 864, right: 864 } } }, children: kids }] });
+  }
+
+  root.RubricCore = { PALETTES, pal, buida, exemple, neteja, punts, total, num, fmt, files, csv, xlsx, docxDoc };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+(function(){
+const C=window.RubricCore; let M=C.exemple(); let dl=null; const KEY='cep-rubriques-v1';
+const $=(s)=>document.querySelector(s);
+const el=(t,a={},...k)=>{const e=document.createElement(t);for(const[x,v]of Object.entries(a)){if(v==null)continue;if(x==='class')e.className=v;else if(x==='text')e.textContent=v;else if(x.startsWith('on'))e.addEventListener(x.slice(2),v);else e.setAttribute(x,v);}k.flat().forEach(c=>c!=null&&e.append(c));return e;};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(M));}catch(e){}}
+function load(){try{const s=localStorage.getItem(KEY);if(s)M=C.neteja(JSON.parse(s));}catch(e){}}
+function say(t){$('#msg').textContent=t;}
+function field(lbl,val,fn,o={}){const i=o.area?el('textarea',{rows:2}):el('input',{type:o.type||'text'});if(o.step)i.step=o.step;if(o.min!=null)i.min=o.min;i.value=val;i.addEventListener('input',()=>{fn(i.value);save();preview();warn();});return el('div',{},el('label',{text:lbl}),i);}
+function editor(){
+ const ed=$('#ed');ed.replaceChildren();
+ ed.append(el('h2',{text:'Dades de la rúbrica'}),
+  field('Títol',M.titol,v=>M.titol=v),
+  el('div',{class:'row'},field('Centre',M.centre,v=>M.centre=v),field('Subtítol (etapa, curs, àrea…)',M.subtitol,v=>M.subtitol=v)),
+  el('label',{text:'Noms dels quatre nivells'}),
+  el('div',{class:'row'},M.nivells.map((n,i)=>{const x=el('input',{type:'text','aria-label':'Nivell '+(i+1)});x.value=n;x.addEventListener('input',()=>{M.nivells[i]=x.value;save();preview();});return x;})));
+ M.dims.forEach((d,k)=>{
+  const P=C.pal(d.color);
+  const sel=el('select',{'aria-label':'Color'});C.PALETTES.forEach(p=>{const o=el('option',{value:p.id,text:p.nom});if(p.id===d.color)o.selected=true;sel.append(o);});
+  const box=el('div',{class:'dim',style:'border-left-color:#'+P.d});
+  sel.addEventListener('change',()=>{d.color=sel.value;box.style.borderLeftColor='#'+C.pal(d.color).d;save();preview();});
+  box.append(el('div',{class:'top'},el('strong',{text:'Dimensió '+(k+1)}),
+   el('span',{},el('button',{class:'sm',type:'button',text:'↑',title:'Pujar',disabled:k===0?'':null,onclick:()=>mv(k,-1)}),' ',el('button',{class:'sm',type:'button',text:'↓',title:'Baixar',disabled:k===M.dims.length-1?'':null,onclick:()=>mv(k,1)}),' ',el('button',{class:'sm',type:'button',text:'Esborra',onclick:()=>{M.dims.splice(k,1);if(!M.dims.length)M.dims=C.buida().dims;save();render();}}))),
+   field('Nom de la dimensió',d.nom,v=>d.nom=v),
+   el('div',{class:'row'},field('Pes',d.pes,v=>d.pes=v,{type:'number',step:'0.5',min:0}),field('Referent (criteri, CA…)',d.ref,v=>d.ref=v),el('div',{},el('label',{text:'Color'}),sel)));
+  d.descs.forEach((t,i)=>box.append(field('Nivell '+(i+1)+' · '+(M.nivells[i]||''),t,v=>d.descs[i]=v,{area:true})));
+  ed.append(box);});
+ ed.append(el('div',{class:'actions'},el('button',{type:'button',text:'+ Afegeix dimensió',onclick:()=>{if(M.dims.length>=12){say('Màxim 12 dimensions.');return;}M.dims.push({nom:'',pes:1,ref:'',color:C.PALETTES[M.dims.length%C.PALETTES.length].id,descs:['','','','']});save();render();}})),
+  el('div',{class:'warn',id:'warn'}),
+  el('h2',{text:'Descarrega',style:'margin-top:16px'}),
+  el('div',{class:'actions',id:'ex'}),
+  el('div',{class:'msg',id:'msg',role:'status'}),
+  el('p',{class:'note',text:"Word: fitxer editable en horitzontal (A4), des d'on també es pot guardar en PDF. Excel i CSV: una fila per dimensió, amb descriptors i punts, per copiar o enganxar en altres eines. Projecte: guarda la rúbrica per continuar-la després."}),
+  el('p',{class:'note',text:"GestIB: no he trobat cap manual que descrigui importar rúbriques des d'un fitxer. De moment, l'Excel o el CSV serveixen de base per copiar-hi criteris i descriptors. Consulteu el suport de GestIB (suportgestib.caib.es) per saber si hi ha una importació."}),
+  el('div',{class:'actions'},el('button',{type:'button',text:"Carrega l'exemple d'escriptura",onclick:()=>{M=C.exemple();save();render();say('Exemple carregat.');}}),el('button',{type:'button',text:'Rúbrica en blanc',onclick:()=>{M=C.buida();save();render();say('Rúbrica en blanc.');}})));
+ buttons();warn();}
+function mv(k,d){const j=k+d;[M.dims[k],M.dims[j]]=[M.dims[j],M.dims[k]];save();render();}
+function warn(){const w=$('#warn');if(!w)return;const t=C.total(M);if(t!==10){w.style.display='block';w.textContent='Puntuació màxima actual: '+C.fmt(t)+'. Si voleu que sigui sobre 10, els pesos han de sumar 10.';}else w.style.display='none';}
+function preview(){
+ const pv=$('#pv');pv.replaceChildren();const s=el('div',{class:'sheet'});
+ s.append(el('div',{class:'eyeb',text:[M.centre,M.subtitol].filter(Boolean).join(' · ')}),el('h3',{text:M.titol||'Rúbrica'}));
+ const g=el('div',{class:'grid'});g.append(el('div',{class:'hd'},el('b',{text:'Dimensió'})));
+ M.nivells.forEach((n,i)=>g.append(el('div',{class:'hd'},el('small',{text:'Nivell '+(i+1)}),el('b',{text:n}))));
+ M.dims.forEach(d=>{const P=C.pal(d.color),p=C.punts(d.pes);
+  g.append(el('div',{class:'lab',style:'background:#'+P.d+';color:#fff'},el('b',{text:d.nom||'(sense nom)'}),el('span',{text:'Pes '+C.fmt(C.num(d.pes))+(d.ref?'  '+d.ref:'')})));
+  d.descs.forEach((t,i)=>g.append(el('div',{class:'cell',style:'background:#'+P.t[i]},el('div',{class:t?'':'empty',text:t||'—'}),el('div',{class:'p',style:'color:#'+P.d,text:C.fmt(p[i])+' p  ○'}))));});
+ s.append(g,el('div',{class:'foot',text:'Total ________ / '+C.fmt(C.total(M))+'   Resultat: ○ IN  ○ SU  ○ BÉ  ○ NT  ○ EX'}));pv.append(s);}
+async function save_(name,data){
+ if(!dl){say("Aquest visor no permet descarregar. Obriu la rúbrica en un navegador.");return;}
+ try{await dl.save({filename:name,data});say('Fet: '+name);}catch(e){say(e&&e.code==='declined'?'Descàrrega cancel·lada.':'No s\'ha pogut desar ('+(e&&e.code||'error')+').');}}
+const base=()=>(M.titol||'rubrica').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9]+/g,'_').replace(/^_|_$/g,'').slice(0,60)||'rubrica';
+function buttons(){const ex=$('#ex');if(!ex)return;ex.replaceChildren();
+ const b=(t,f,pri)=>ex.append(el('button',{type:'button',class:pri?'pri':'',text:t,disabled:dl?null:'',onclick:f}));
+ b('Word (.docx)',async()=>{if(!window.docx){say("No s'ha pogut carregar la llibreria de Word.");return;}const bl=await window.docx.Packer.toBlob(C.docxDoc(window.docx,M));save_(base()+'.docx',bl);},true);
+ b('Excel (.xlsx)',()=>{if(!window.XLSX){say("No s'ha pogut carregar la llibreria d'Excel.");return;}save_(base()+'.xlsx',C.xlsx(window.XLSX,M));});
+ b('CSV',()=>save_(base()+'.csv',C.csv(M)));
+ b('Projecte (.json)',()=>save_(base()+'.json',JSON.stringify(M,null,1)));
+ const f=el('input',{type:'file',accept:'.json,application/json',style:'display:none'});
+ f.addEventListener('change',async()=>{const x=f.files[0];if(!x)return;try{M=C.neteja(JSON.parse(await x.text()));save();render();say('Projecte carregat.');}catch(e){say('El fitxer no és un projecte vàlid.');}f.value='';});
+ ex.append(el('button',{type:'button',text:'Obre un projecte…',onclick:()=>f.click()}),f);
+ if(!dl)say("Les descàrregues no estan disponibles en aquest visor. Podeu fer servir la vista prèvia o obrir l'eina en un navegador.");}
+function render(){editor();preview();}
+load();render();
+(async()=>{try{dl=window.claude&&await window.claude.use('downloads');}catch(e){dl=null;}
+if(!dl){dl={save:async({filename,data})=>{const T={docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',csv:'text/csv;charset=utf-8',json:'application/json'};const ext=filename.split('.').pop();const b=data instanceof Blob?data:new Blob([data],{type:T[ext]||'application/octet-stream'});const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);}};}
+buttons();})();
+})();
+
+</script>
+</body>
+</html>
