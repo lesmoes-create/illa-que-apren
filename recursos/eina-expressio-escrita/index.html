@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Graella d'expressió escrita · IES Marc Ferrer · Illa que aprèn</title>
+<meta name="description" content="Full de correcció i full de càlcul per grup per a les proves d'expressió escrita de l'ESO. La nota surt la mateixa que a la rúbrica de GestIB i es veu on falla el grup.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=Barlow+Semi+Condensed:wght@500;600&display=swap">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="stylesheet" href="../../assets/css/eines.css">
+<style>
+.passes{list-style:none;counter-reset:p;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;margin:1rem 0 0;padding:0}
+.passes li{counter-increment:p;padding:.9rem 1rem 1rem;background:var(--paper-2,#F3F6FA);border-top:4px solid var(--sun);font-size:1rem;line-height:1.45}
+.passes li::before{content:counter(p);display:block;font-family:var(--f-display);font-weight:700;font-size:1.9rem;color:var(--blue);line-height:1}
+.passes li b{display:block;color:var(--ink);margin:.2rem 0}
+.baixa{display:flex;flex-wrap:wrap;gap:.75rem;margin:1.25rem 0 0}
+.baixa a{display:inline-flex;flex-direction:column;gap:.15rem;padding:.8rem 1.2rem;background:var(--blue-deep);color:#fff;text-decoration:none;border-radius:2px;box-shadow:inset 0 4px 0 var(--sun);min-width:15rem}
+.baixa a b{font-family:var(--f-display);font-weight:700;text-transform:uppercase;font-size:1.2rem;letter-spacing:.03em}
+.baixa a span{font-size:.9rem;color:var(--on-blue-2,#D5E1F2)}
+.baixa a:hover{outline:3px solid var(--sun)}
+.reg-wrap{overflow-x:auto}
+@media (max-width:820px){.passes{grid-template-columns:1fr}}
+@media print{header.bar,.crumbs,#b-imp,footer,.skip,.baixa{display:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#eina">Salta a l'eina</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="../../index.html#inici"><img src="../../assets/logos/cep-formentera.png" alt="Centre de Professorat de Formentera" width="120" height="43"><span>Illa que aprèn</span></a>
+    <nav class="nav" aria-label="Seccions">
+      <a href="../../index.html#recursos">Espais de treball</a><a href="../../index.html#centres">Centres</a>
+      <a href="../../index.html#recorregut">Recorregut</a>
+      <a href="../../index.html#municipi">Municipi</a>
+      <a href="../../index.html#origens">D'on venim</a>
+      <a href="../../index.html#pensament">El fil</a>
+      <a href="../../index.html#replicar">Com replicar-ho</a>
+      <a href="../../index.html#biblioteca">Biblioteca</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap crumbs" style="padding-bottom:1rem"><a href="../../index.html">Illa que aprèn</a> · <a href="../../index.html#eines">Eines</a> · Graella d'expressió escrita</div>
+  <div class="e-hero"><div class="wrap">
+    <h1>Graella d'expressió escrita</h1>
+    <div class="facts data"><span>ESO · <b>IES Marc Ferrer</b></span><span>FeC 354, Pla Lector</span><span>Full de correcció i full de càlcul</span><span>Actualitzat l'1/12/2026</span></div>
+    <p class="lede" style="margin-top:1rem">Una manera senzilla de corregir les proves d'expressió escrita, amb els mateixos criteris i pesos que la rúbrica de GestIB del centre. La nota del paper surt la mateixa que la de GestIB, i el full de càlcul mostra on falla el grup i com evoluciona de la prova inicial a la final.</p>
+    <div class="baixa">
+      <a href="Graella_expressio_escrita_FeC354.xlsx" download><b>Full de càlcul</b><span>Excel, una còpia per grup</span></a>
+      <a href="Correccio_expressio_escrita_FeC354.pdf"><b>Guia i full de correcció</b><span>PDF, 2 pàgines per imprimir</span></a>
+    </div>
+  </div></div>
+
+  <div class="wrap" id="eina">
+
+    <section class="pas" aria-labelledby="g1">
+      <h2 id="g1"><span>1</span>Per què existeix</h2>
+      <p class="intro">La graella en paper sumava els set ítems amb el mateix pes i donava una nota diferent de la de GestIB, perquè a la rúbrica del centre cada ítem pesa diferent. Ara el full de correcció ja duu els punts de cada ítem: la suma del full és la mateixa nota que dona GestIB.</p>
+    </section>
+
+    <section class="pas" aria-labelledby="g2">
+      <h2 id="g2"><span>2</span>Com es fa servir</h2>
+      <ol class="passes">
+        <li><b>Corregir en paper</b>Amb el full de correcció, a cada ítem es marca una casella: 0, la meitat o el total de punts. La suma és la nota sobre 10.</li>
+        <li><b>Passar-ho a GestIB</b>A la rúbrica del quadern es marca el mateix nivell de cada ítem: NO (0), SÍ (1) o SÍ I A MÉS (2). Mai la nota final.</li>
+        <li><b>Resum del grup</b>Els mateixos nivells es passen al full de càlcul, que dona les quatre dimensions sobre 10 i l'evolució de la prova inicial a la final.</li>
+      </ol>
+    </section>
+
+    <section class="pas" aria-labelledby="g3">
+      <h2 id="g3"><span>3</span>Punts de cada ítem</h2>
+      <p class="intro">Regla: el nivell 2 dona tot el pes de l'ítem (pes × 10), el nivell 1 la meitat i el nivell 0 res.</p>
+      <div class="reg-wrap">
+      <table class="reg">
+        <thead><tr><th>Ítem</th><th>Criteri</th><th>Pes</th><th>NO</th><th>SÍ</th><th>SÍ I A MÉS</th></tr></thead>
+        <tbody>
+          <tr><td>1. Fluïdesa i presentació</td><td>Adequació</td><td>10 %</td><td>0</td><td>0,5</td><td>1</td></tr>
+          <tr><td>2. Les idees responen a l'activitat</td><td>Adequació</td><td>7 %</td><td>0</td><td>0,35</td><td>0,7</td></tr>
+          <tr><td>3. Oracions correctes i puntuació</td><td>Cohesió</td><td>20 %</td><td>0</td><td>1</td><td>2</td></tr>
+          <tr><td>4. Estructura en paràgrafs</td><td>Coherència</td><td>20 %</td><td>0</td><td>1</td><td>2</td></tr>
+          <tr><td>5. Concordança</td><td>Cohesió</td><td>10 %</td><td>0</td><td>0,5</td><td>1</td></tr>
+          <tr><td>6. Vocabulari adequat</td><td>Adequació</td><td>8 %</td><td>0</td><td>0,4</td><td>0,8</td></tr>
+          <tr><td>7. Ortografia bàsica</td><td>Correcció</td><td>25 %</td><td>0</td><td>1,25</td><td>2,5</td></tr>
+          <tr><td><b>Total</b></td><td></td><td><b>100 %</b></td><td>0</td><td>5</td><td>10</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="pas" aria-labelledby="g4">
+      <h2 id="g4"><span>4</span>Què cal saber</h2>
+      <ul class="usar">
+        <li><b>Els pesos són els de la rúbrica de GestIB de l'IES Marc Ferrer del curs 2026-27</b>, vista a la sessió del 26 de novembre de 2026. Aquest curs es corregeix amb aquesta rúbrica tal com està. Es revisarà a la sessió del 21 de gener de 2027. Si canvien els pesos, només s'han de canviar a la pestanya «Pesos» del full de càlcul i tot es recalcula.</li>
+        <li><b>Un text de menys de 80 paraules no es qualifica</b> (NQ), com diu el protocol de la prova, i es marca al full de càlcul.</li>
+        <li><b>Errors habituals:</b> escriure a GestIB la nota del paper en lloc dels nivells de cada ítem, i convertir la suma de 0, 1 i 2 en nota dividint entre 14.</li>
+        <li><b>Una còpia del full de càlcul per grup.</b> Només s'escriu a les cel·les grogues: el nom de l'alumne i el nivell de cada ítem (0, 1 o 2). La nota i les quatre dimensions surten soles.</li>
+      </ul>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap logos" aria-label="Institucions">
+    <img src="../../assets/logos/cep-formentera.png" alt="Centre de Professorat de Formentera" height="48">
+    <img src="../../assets/logos/sfpp.png" alt="Servei de Formació Permanent del Professorat" height="48">
+    <img src="../../assets/logos/govern-illes-balears.png" alt="Govern de les Illes Balears" height="48">
+  </div>
+  <div class="wrap">
+    <div>
+      <p><b>CEP de Formentera</b> · Servei de Formació Permanent del Professorat · Govern de les Illes Balears</p>
+      <p>Eina preparada pel CEP de Formentera per a la FeC 354 de l'IES Marc Ferrer. No desa cap dada: el full de càlcul s'obre i es desa al teu ordinador.</p>
+    </div>
+    <div>
+      <p>Continguts sota llicència <b>Creative Commons BY-NC-SA 4.0</b>: podeu compartir-los i adaptar-los citant la font, sense ús comercial i amb la mateixa llicència.</p>
+      <p>Darrera actualització: 1 de desembre de 2026.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
