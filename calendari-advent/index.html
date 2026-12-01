@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendari d'Advent del CEP de Formentera</title>
+<meta name="description" content="Un regal cada dia, del 1 al 24 de desembre. Píldores, guies i infografies fetes amb la feina dels centres de Formentera. CEP de Formentera.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blau:#0B4C96; --blau-fosc:#08306A; --cel:#2A63B0; --blau-clar:#BFD3EE;
+  --or:#B79E22; --or-clar:#E6CB4A; --crema:#F7F1DA; --verd:#2E7D6A;
+  --tinta:#1B2730; --paper:#FFFFFF; --boira:#EEF3F9; --gris:#5A6672; --radi:10px;
+  --display:"Archivo","Arial Narrow",Arial,sans-serif; color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0;color:#fff;font-family:var(--display);font-stretch:100%;-webkit-font-smoothing:antialiased}
+body{min-height:100%;background:linear-gradient(180deg,#3A74BE 0%,#1F58A6 45%,#0B3F85 100%);background-attachment:fixed;overflow-x:hidden}
+.neu{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.neu i{position:absolute;top:-30px;background:#fff;border-radius:50%;opacity:.85;animation:cau linear infinite}
+@keyframes cau{to{transform:translate3d(var(--dx,20px),110vh,0)}}
+.garlanda{position:relative;z-index:1;height:56px;width:100%;display:block}
+a{color:var(--or-clar)}
+.torna{position:relative;z-index:2;display:inline-block;margin:14px 20px 0;font-size:15px;font-weight:600;color:#fff;text-decoration:none;border-bottom:2px solid var(--or-clar)}
+.torna:hover{color:var(--or-clar)}
+.pagina{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:12px 20px 56px;display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+@media(min-width:960px){.pagina{grid-template-columns:minmax(300px,380px) minmax(0,1fr);gap:56px;padding:20px 32px 72px}}
+.lateral{display:flex;flex-direction:column;gap:20px}
+@media(min-width:960px){.lateral{position:sticky;top:24px;align-self:start}}
+h1{margin:0;font-weight:800;font-stretch:62%;font-size:clamp(60px,10vw,112px);line-height:.9;letter-spacing:-.01em;text-wrap:balance;text-shadow:0 4px 0 rgba(8,48,106,.45)}
+h1 span{color:var(--or-clar)}
+.intro{margin:0;font-size:17px;line-height:1.5;max-width:34ch;color:#fff}
+.logo{display:block;background:#fff;border-radius:12px;padding:10px 14px;width:min(250px,70%);height:auto;box-shadow:0 8px 16px rgba(6,28,66,.3)}
+.globus{width:100%;max-width:280px;height:auto;display:block;filter:drop-shadow(0 12px 18px rgba(8,30,70,.35))}
+.escena{display:flex;align-items:center;gap:6px;max-width:380px}
+.escena .globus{flex:1 1 0;min-width:0}
+.boia{position:relative;flex:0 0 132px;width:132px;margin-left:-10px;display:flex;flex-direction:column;align-items:center;margin-top:-34px;animation:balanceig 5.5s ease-in-out infinite;filter:drop-shadow(0 10px 14px rgba(8,30,70,.35))}
+.boia svg{width:132px;height:132px;display:block}
+.boia-num{position:absolute;top:36px;left:0;width:132px;text-align:center;font-weight:800;font-stretch:62%;font-size:52px;line-height:60px;color:#fff}
+.boia-txt{margin-top:6px;font-size:15px;line-height:1.2;text-align:center;color:#fff;font-weight:600;max-width:11ch}
+@keyframes balanceig{0%,100%{transform:rotate(-4deg) translateY(0)}50%{transform:rotate(4deg) translateY(5px)}}
+.neu i.b{background:transparent;border:1.5px solid rgba(255,255,255,.75);box-shadow:inset 2px 2px 0 rgba(255,255,255,.45);top:auto;bottom:-30px;animation-name:puja}
+@keyframes puja{to{transform:translate3d(var(--dx,20px),-112vh,0)}}
+.flocs .fl{animation-name:flocs;animation-timing-function:linear;animation-iteration-count:infinite;opacity:.95}
+@keyframes flocs{from{transform:translate(0,-6px)}50%{transform:translate(8px,70px)}to{transform:translate(-4px,150px)}}
+.llegenda{display:grid;gap:8px;margin:0;padding:0;list-style:none;font-size:14px;color:#fff}
+.llegenda li{display:flex;align-items:center;gap:10px}
+.mostra{width:14px;height:14px;border-radius:4px;flex:none;box-shadow:0 0 0 1.5px rgba(255,255,255,.7)}
+.m-pildora{background:var(--or-clar)} .m-info{background:var(--blau)} .m-guia{background:var(--tinta)} .m-especial{background:var(--crema)}
+.estat{font-size:15px;color:#E3EDFA;margin:0}
+.estat b{color:#fff;font-weight:700}
+.graella{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0;padding:0;list-style:none}
+@media(min-width:640px){.graella{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}}
+.porta{position:relative;display:block;width:100%;aspect-ratio:1/1;border:0;padding:0;cursor:pointer;font-family:inherit;transition:transform .25s cubic-bezier(.16,1,.3,1);background:transparent;box-shadow:none;border-radius:0}
+.porta:hover{transform:translateY(-5px) rotate(-1.2deg)}
+.porta:active{transform:scale(.98)}
+.porta:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.interior{position:absolute;inset:0;border-radius:14px;overflow:hidden;background:var(--crema);box-shadow:0 10px 18px rgba(6,28,66,.35),inset 0 0 0 3px #fff}
+.etiqueta{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;padding:6px 10px;font-size:12px;font-weight:700;font-stretch:75%;color:#fff}
+.t-pildora{background:var(--or-clar);color:var(--tinta)}
+.t-info{background:var(--blau)}
+.t-guia{background:var(--tinta)}
+.t-especial{background:var(--crema);color:var(--blau);border-top:2px solid var(--blau)}
+.pastilla.t-especial{border:2px solid var(--blau);padding:2px 9px;border-radius:8px;background:var(--paper)}
+.nb{position:absolute;top:8px;left:8px;z-index:2;width:34px;height:34px;border-radius:50%;background:var(--blau);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-stretch:62%;font-size:22px;line-height:1;box-shadow:0 0 0 3px var(--or-clar)}
+.icona{position:absolute;inset:12% 8% 24% 8%}
+.icona svg{width:100%;height:100%;display:block}
+.tapa{position:absolute;inset:0;transition:transform .9s cubic-bezier(.16,1,.3,1),opacity .6s .2s;transform-origin:50% 100%;overflow:visible}
+.tapa svg{width:100%;height:100%;display:block;filter:drop-shadow(0 8px 8px rgba(6,28,66,.35))}
+.porta.oberta .tapa{transform:translateY(-16%) rotate(-7deg) scale(.9);opacity:0;pointer-events:none}
+.porta.tancada .interior{visibility:hidden}
+.porta.tancada.futura .tapa svg{filter:saturate(.8) brightness(.93) drop-shadow(0 8px 8px rgba(6,28,66,.35))}
+.porta.avui .tapa svg,.porta.avui .interior{animation:llum 2.4s ease-in-out infinite}
+@keyframes llum{0%,100%{filter:drop-shadow(0 0 4px rgba(230,203,74,.6))}50%{filter:drop-shadow(0 0 16px rgba(230,203,74,1))}}
+.dia{font-variant-numeric:tabular-nums}
+.avis{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--tinta);color:#fff;padding:12px 18px;border-radius:var(--radi);font-size:15px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:calc(100% - 32px);z-index:20}
+.avis.visible{opacity:1;transform:translate(-50%,0)}
+.vel{position:fixed;inset:0;background:rgba(27,39,48,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:30}
+.vel.visible{display:flex}
+.peca{color:var(--tinta);background:var(--paper);border-radius:var(--radi);max-width:760px;width:100%;max-height:calc(100% - 8px);overflow:auto;display:grid;grid-template-columns:minmax(0,1fr)}
+@media(min-width:720px){.peca{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+.peca-img{background:var(--boira);display:flex;align-items:center;justify-content:center;padding:22px;min-height:200px}
+.peca-img svg{width:100%;max-width:320px;height:auto}
+.peca-cos{padding:26px 26px 24px;display:flex;flex-direction:column;gap:14px}
+.peca-cap{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;color:var(--gris)}
+.pastilla{display:inline-block;padding:4px 10px;border-radius:8px;font-size:13px;font-weight:700;font-stretch:75%}
+.peca h2{margin:0;font-weight:800;font-stretch:70%;font-size:clamp(34px,5vw,46px);line-height:1;text-wrap:balance}
+.gracies{margin:0;font-size:16px;line-height:1.45}
+.illa-avui{margin:0;font-size:14px;line-height:1.45;color:var(--tinta);background:#FFF6D6;padding:12px 14px;border-radius:10px;box-shadow:inset 0 0 0 1.5px #E6CB4A}
+.illa-avui b{color:var(--blau-fosc)}
+.nota{margin:0;font-size:14px;line-height:1.45;color:var(--gris);background:var(--boira);padding:12px 14px;border-radius:10px}
+.accions{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
+.boto{font-family:inherit;font-size:16px;font-weight:700;border-radius:10px;padding:12px 20px;border:2px solid var(--blau);background:var(--blau);color:#fff;cursor:pointer;white-space:nowrap}
+.boto.sec{background:var(--paper);color:var(--blau)}
+.boto:focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
+.peu{position:relative;z-index:1;text-align:center;font-size:13px;color:#E3EDFA;padding:0 20px 28px}
+.peu a{color:#fff}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="neu" id="neu" aria-hidden="true"></div>
+<div id="garlanda"></div>
+<a class="torna" href="../index.html">← Formentera, illa que aprèn</a>
+<main class="pagina">
+  <section class="lateral" aria-labelledby="titol">
+    <img class="logo" alt="Centre de Professorat de Formentera" src="../assets/logos/cep-formentera.png" width="480" height="172">
+    <h1 id="titol">Calendari <span>d'Advent</span></h1>
+    <p class="intro">Un regal cada dia, del 1 al 24 de desembre. Píldores, guies i infografies per descarregar, fetes amb la feina dels centres de l'illa.</p>
+    <div class="escena">
+      <div id="globus"></div>
+      <div class="boia" role="group" aria-label="Compte enrere per a Nadal">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="54" fill="#fff"/>
+          <g fill="#C8402F"><path d="M60 6 A54 54 0 0 1 114 60 L90 60 A30 30 0 0 0 60 30Z"/><path d="M60 114 A54 54 0 0 1 6 60 L30 60 A30 30 0 0 0 60 90Z"/></g>
+          <circle cx="60" cy="60" r="54" fill="none" stroke="#08306A" stroke-opacity=".25" stroke-width="2"/>
+          <circle cx="60" cy="60" r="30" fill="#0B3F85" stroke="#08306A" stroke-opacity=".35" stroke-width="2"/>
+          <g stroke="#B79E22" stroke-width="3" fill="none" opacity=".9"><path d="M60 6 Q64 0 70 6"/><path d="M60 114 Q56 120 50 114"/></g>
+        </svg>
+        <span class="boia-num" id="boia-num"></span>
+        <span class="boia-txt" id="boia-txt"></span>
+      </div>
+    </div>
+    <ul class="llegenda" aria-label="Tipus de regal">
+      <li><span class="mostra m-pildora"></span>Píldora d'un minut</li>
+      <li><span class="mostra m-info"></span>Infografia de cinc idees</li>
+      <li><span class="mostra m-guia"></span>Guia per descarregar</li>
+      <li><span class="mostra m-especial"></span>Regal especial</li>
+    </ul>
+    <p class="estat" id="estat" aria-live="polite"></p>
+  </section>
+  <section aria-label="Les 24 portes">
+    <ol class="graella" id="graella"></ol>
+  </section>
+</main>
+<p class="peu">CEP de Formentera · <a href="../index.html">Formentera, illa que aprèn</a></p>
+
+<div class="avis" id="avis" role="status"></div>
+<div class="vel" id="vel" aria-hidden="true">
+  <article class="peca" role="dialog" aria-modal="true" aria-labelledby="peca-titol">
+    <div class="peca-img" id="peca-img"></div>
+    <div class="peca-cos">
+      <div class="peca-cap"><span class="pastilla" id="peca-tag"></span><span class="dia" id="peca-dia"></span></div>
+      <h2 id="peca-titol"></h2>
+      <p class="gracies" id="peca-gracies"></p>
+      <p class="illa-avui" id="peca-illa" hidden></p>
+      <p class="nota" id="peca-nota"></p>
+      <div class="accions"><button class="boto sec" id="peca-tanca">Tanca</button></div>
+    </div>
+  </article>
+</div>
+
+<script>
+/* Peces de construccio */
+var HAT='<path d="M-12 0 Q-8 -22 10 -16 Q14 -10 12 0Z" fill="#C8402F"/><rect x="-14" y="-3" width="28" height="7" rx="3.5" fill="#FFFFFF"/><circle cx="11" cy="-17" r="4" fill="#FFFFFF"/>';
+var HOLLY='<path d="M0 0 Q-10 -12 -20 -4 Q-12 8 0 0Z" fill="#2E7D6A"/><path d="M0 0 Q10 -12 20 -4 Q12 8 0 0Z" fill="#2E7D6A"/><circle cx="-3" cy="2" r="3.4" fill="#C8402F"/><circle cx="4" cy="2" r="3.4" fill="#C8402F"/><circle cx="0" cy="-3" r="3.4" fill="#C8402F"/>';
+function hat(x,y,r,s){return '<g transform="translate('+x+' '+y+') rotate('+r+') scale('+s+')">'+HAT+'</g>'}
+function holly(x,y,s){return '<g transform="translate('+x+' '+y+') scale('+s+')">'+HOLLY+'</g>'}
+function star(cx,cy,R,fill){var p=[],i,a,r;for(i=0;i<10;i++){a=-Math.PI/2+i*Math.PI/5;r=i%2?R*.45:R;p.push((cx+r*Math.cos(a)).toFixed(1)+','+(cy+r*Math.sin(a)).toFixed(1))}return '<polygon points="'+p.join(' ')+'" fill="'+(fill||'#E6CB4A')+'" stroke="#B79E22" stroke-width="1"/>'}
+function dot(x,y,r){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#fff" stroke="#BFD3EE" stroke-width=".8"/>'}
+var DOTS=dot(14,16,2.4)+dot(86,22,2)+dot(20,60,1.8)+dot(84,64,2.4);
+function wave(y,x0,n){var s='M'+x0+' '+y,i;for(i=0;i<n;i++)s+=(i?' t12 0':' q6 -5 12 0');return '<path d="'+s+'" fill="none" stroke="#0B4C96" stroke-width="3" stroke-linecap="round"/>'}
+function svg(inner){return '<svg viewBox="0 0 100 100" role="img" aria-hidden="true">'+inner+'</svg>'}
+function lavanda(){var ends=[[24,22],[36,14],[50,10],[64,14],[76,22]],o='',k,j,t,x,y,cx;
+  ends.forEach(function(e){cx=(50+e[0])/2;o+='<path d="M50 84 Q'+(50+(e[0]-50)*.35)+' 47 '+e[0]+' '+e[1]+'" fill="none" stroke="#2E7D6A" stroke-width="2.6" stroke-linecap="round"/>';
+    for(j=0;j<7;j++){t=.38+j*.09;x=(1-t)*(1-t)*50+2*t*(1-t)*(50+(e[0]-50)*.35)+t*t*e[0];y=(1-t)*(1-t)*84+2*t*(1-t)*47+t*t*e[1];
+      o+='<ellipse cx="'+(x-2.2).toFixed(1)+'" cy="'+y.toFixed(1)+'" rx="'+(3.4-j*.25).toFixed(1)+'" ry="'+(3.9-j*.28).toFixed(1)+'" fill="#8A6BB8" stroke="#6A4C98" stroke-width=".8"/><ellipse cx="'+(x+2.2).toFixed(1)+'" cy="'+(y-1.4).toFixed(1)+'" rx="'+(3.4-j*.25).toFixed(1)+'" ry="'+(3.9-j*.28).toFixed(1)+'" fill="#8A6BB8" stroke="#6A4C98" stroke-width=".8"/>'}});
+  return o+'<path d="M44 74 L56 74 L58 84 L42 84Z" fill="#C8402F"/><path d="M50 79 Q38 70 33 78 Q40 86 50 79Z M50 79 Q62 70 67 78 Q60 86 50 79Z" fill="#C8402F" stroke="#8E2C20" stroke-width="1.5"/><circle cx="50" cy="79" r="3.2" fill="#8E2C20"/>'+star(86,14,7)+dot(12,50,2.2)+dot(90,48,2)+dot(16,70,1.8)+dot(86,70,2.2)}
+var ICONS={
+1:svg('<path d="M14 90 L26 78 L38 82 L50 75 L64 80 L76 76 L88 90Z" fill="#8C7A63"/><path d="M39 80 L44 34 H56 L61 80Z" fill="#FFFFFF" stroke="#08306A" stroke-width="3" stroke-linejoin="round"/><path d="M41.6 62 H58.4 L59.3 70 H40.7Z" fill="#0B4C96"/><path d="M43 44 H57 L57.7 51 H42.3Z" fill="#0B4C96"/><path d="M47 80 V73 Q50 69 53 73 V80Z" fill="#08306A"/><rect x="36" y="31" width="28" height="5" rx="1.8" fill="#08306A"/><rect x="43.5" y="20" width="13" height="11.5" fill="#E6CB4A" stroke="#08306A" stroke-width="2.5"/><path d="M50 20V31.5" stroke="#08306A" stroke-width="1.5"/>'+hat(50,20,0,.85)+'<path d="M39 24 L11 16 M39 27 L8 27 M39 30 L13 38 M61 24 L89 16 M61 27 L92 27 M61 30 L87 38" stroke="#E6CB4A" stroke-width="3" stroke-linecap="round"/>'+wave(92,6,8)+star(84,60,9)+dot(14,50,2.2)+dot(90,46,1.8)+dot(24,30,1.8)),
+2:svg('<path d="M50 56 V12" stroke="#7A4F28" stroke-width="3" stroke-linecap="round"/><path d="M52 14 L88 54 H52Z" fill="#F7F1DA" stroke="#0B4C96" stroke-width="2.6" stroke-linejoin="round"/><path d="M52 30 L74 54 M52 42 L63 54" stroke="#0B4C96" stroke-width="1.6" opacity=".6"/><path d="M48 22 L16 54 H48Z" fill="#FFFFFF" stroke="#0B4C96" stroke-width="2.6" stroke-linejoin="round"/><path d="M6 58 H94 Q88 80 66 84 H34 Q12 80 6 58Z" fill="#0B4C96" stroke="#08306A" stroke-width="3" stroke-linejoin="round"/><path d="M8 64 H92" stroke="#C8402F" stroke-width="4"/>'+hat(50,13,0,.8)+wave(90,4,8)+dot(12,26,2)+dot(88,22,2.2)),
+3:svg('<path d="M50 34 Q30 26 12 32 V78 Q30 72 50 80Z" fill="#FFFFFF" stroke="#0B4C96" stroke-width="3"/><path d="M50 34 Q70 26 88 32 V78 Q70 72 50 80Z" fill="#F7F1DA" stroke="#0B4C96" stroke-width="3"/><path d="M20 44 Q34 42 44 46M20 54 Q34 52 44 56M20 64 Q34 62 44 66M56 46 Q66 42 80 44M56 56 Q66 52 80 54" stroke="#BFD3EE" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M62 34 V60 L67 55 L72 60 V32Z" fill="#C8402F"/>'+star(50,15,9)+hat(24,32,-12,.8)+DOTS),
+4:svg('<rect x="18" y="62" width="64" height="16" rx="2" fill="#0B4C96"/><rect x="24" y="46" width="56" height="16" rx="2" fill="#E6CB4A"/><rect x="20" y="31" width="52" height="15" rx="2" fill="#2E7D6A"/><path d="M26 70H74M32 54H72M28 38H66" stroke="#FFFFFF" stroke-width="2.5" opacity=".8"/>'+hat(46,32,-6,1.15)+holly(78,82,.9)+DOTS),
+5:svg('<rect x="22" y="18" width="52" height="68" rx="5" fill="#FFFFFF" stroke="#0B4C96" stroke-width="3"/><rect x="36" y="12" width="24" height="12" rx="3" fill="#E6CB4A" stroke="#B79E22" stroke-width="2"/><path d="M32 40 l5 5 9-10M32 56 l5 5 9-10M32 72 l5 5 9-10" fill="none" stroke="#2E7D6A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M52 42H66M52 58H66M52 74H66" stroke="#BFD3EE" stroke-width="3.5" stroke-linecap="round"/><g transform="rotate(32 78 56)"><rect x="74" y="26" width="8" height="52" rx="3" fill="#FFFFFF" stroke="#C8402F" stroke-width="2"/><path d="M74 34l8-5M74 46l8-5M74 58l8-5M74 70l8-5" stroke="#C8402F" stroke-width="4"/><path d="M74 78 L78 88 L82 78Z" fill="#E6CB4A"/></g>'+DOTS),
+6:svg((function(){var s='',a;for(a=0;a<360;a+=45)s+='<rect x="45" y="14" width="10" height="16" rx="2" transform="rotate('+a+' 50 50)" fill="#E6CB4A" stroke="#B79E22" stroke-width="2"/>';return s})()+'<circle cx="50" cy="50" r="26" fill="#E6CB4A" stroke="#B79E22" stroke-width="2.5"/><circle cx="50" cy="50" r="12" fill="#0B4C96"/>'+star(50,50,8,'#FFFFFF')+hat(66,24,18,1.1)+holly(30,84,.9)+DOTS),
+7:svg('<path d="M6 42 L50 20 L94 42Z" fill="#6B4A2B"/><path d="M16 38 Q50 22 84 38 L88 41 L50 24 L12 41Z" fill="#FFFFFF"/>'+[14,22,30,38,46,54,62,70,78,86].map(function(x,i){return '<circle cx="'+x+'" cy="'+(i%2?43:41)+'" r="2.6" fill="'+(i%2?'#FFFFFF':'#E6CB4A')+'"/>'}).join('')+'<rect x="16" y="42" width="68" height="46" fill="#A8743F" stroke="#6B4A2B" stroke-width="2.5"/><rect x="24" y="50" width="52" height="24" fill="#FBE29A" stroke="#6B4A2B" stroke-width="2"/><rect x="32" y="54" width="14" height="16" fill="#F7F1DA" stroke="#B79E22" stroke-width="2"/><path d="M39 58 L43 66H35Z" fill="#2E7D6A"/><circle cx="58" cy="64" r="4" fill="#C8402F"/><circle cx="68" cy="66" r="3.4" fill="#0B4C96"/><rect x="20" y="74" width="60" height="6" fill="#6B4A2B"/><path d="M26 88V80M74 88V80" stroke="#6B4A2B" stroke-width="3"/>'+hat(50,21,0,1)+dot(10,18,2.4)+dot(90,20,2.2)+dot(8,60,2)),
+8:svg('<path d="M34 52 H66 Q82 88 90 94 H10 Q18 88 34 52Z" fill="#5C6B34"/>'+[[38,76],[48,70],[60,78],[70,72],[30,84],[52,86],[80,86],[42,88],[66,88]].map(function(p){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="1.5" fill="#E6CB4A"/>'}).join('')+'<path d="M10 94 H90 L88.5 90 H11.5Z" fill="#FFFFFF"/><path d="M43 56 H57 L61 90 H39Z" fill="#E6B94A"/><path d="M28 60 Q22 54 24 46" stroke="#1B2730" stroke-width="6" stroke-linecap="round" fill="none"/><circle cx="24" cy="44" r="3.6" fill="#E9B98D"/><path d="M72 44 Q82 40 84 28" stroke="#1B2730" stroke-width="6" stroke-linecap="round" fill="none"/><circle cx="84" cy="26" r="3.6" fill="#E9B98D"/><path d="M32 38 Q50 25 68 38 L50 68Z" fill="#1B2730"/><path d="M41 38 Q50 50 59 38 M42.2 38 Q50 55 57.8 38 M43.4 38 Q50 60 56.6 38" fill="none" stroke="#E6CB4A" stroke-width="1.9"/><circle cx="50" cy="55" r="3.6" fill="#E6CB4A" stroke="#B79E22" stroke-width="1"/><path d="M38 28 Q36 6 50 7 Q64 6 62 28 L66 40 Q50 31 34 40Z" fill="#E8955A"/><ellipse cx="50" cy="24" rx="7" ry="8.5" fill="#E9B98D"/><path d="M44 18 Q50 12 56 18" fill="none" stroke="#E8955A" stroke-width="2"/>'+holly(80,66,.8)+star(16,18,8)+dot(88,12,2)+dot(10,70,2)),
+9:svg('<circle cx="30" cy="24" r="6" fill="#E8B98A"/><path d="M22 22 Q22 8 36 14 Q40 20 38 24 L22 24Z" fill="#C8402F"/><path d="M24 32 H38 L40 52 H22Z" fill="#FFFFFF"/><path d="M24 32 L29 46 L34 32Z" fill="#1B2730"/><rect x="22" y="50" width="18" height="5" fill="#C8402F"/><path d="M24 55 L32 74 L22 88 M38 55 L50 66 L56 62" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 88 H14" stroke="#1B2730" stroke-width="4" stroke-linecap="round"/><path d="M56 62 H62" stroke="#1B2730" stroke-width="4" stroke-linecap="round"/><circle cx="70" cy="28" r="6" fill="#E8B98A"/><path d="M62 26 Q64 14 78 18 Q80 24 78 28 L72 22Z" fill="#E08A2B"/><path d="M62 38 Q70 33 80 38 L82 52 H60Z" fill="#1B2730"/><path d="M58 50 Q70 46 84 50 L96 90 H46Z" fill="#4C6B3A"/><path d="M58 50 Q70 46 84 50 L86 62 H56Z" fill="#E6CB4A"/><path d="M52 80 H92" stroke="#E6CB4A" stroke-width="3"/>'+star(14,11,8)+star(88,11,8)+holly(50,94,.7)),
+10:svg('<g transform="translate(34 66) rotate(-10)"><ellipse rx="9" ry="14" fill="#0B4C96"/><ellipse cy="22" rx="7" ry="8" fill="#0B4C96"/><path d="M-5 -6H5M-5 0H5M-5 6H5" stroke="#BFD3EE" stroke-width="2"/></g><g transform="translate(58 38) rotate(10)"><ellipse rx="9" ry="14" fill="#0B4C96"/><ellipse cy="22" rx="7" ry="8" fill="#0B4C96"/><path d="M-5 -6H5M-5 0H5M-5 6H5" stroke="#BFD3EE" stroke-width="2"/></g><g stroke="#B79E22" stroke-width="3" stroke-linecap="round"><path d="M78 20v14M71 27h14M73 22l10 10M83 22L73 32"/><path d="M18 24v10M13 29h10"/></g>'+hat(70,86,0,.9)+dot(16,84,2.5)+dot(86,70,2.2)+dot(46,18,2)),
+11:svg('<path d="M12 30 H40 L46 38 H88 V82 H12Z" fill="#E6CB4A" stroke="#B79E22" stroke-width="3" stroke-linejoin="round"/><rect x="20" y="30" width="56" height="40" fill="#FFFFFF" stroke="#0B4C96" stroke-width="2.5" transform="rotate(-4 48 50)"/><path d="M28 42H66M28 52H66M28 62H54" stroke="#BFD3EE" stroke-width="3.5" stroke-linecap="round" transform="rotate(-4 48 50)"/><path d="M12 46 H88 V82 H12Z" fill="#0B4C96" stroke="#08306A" stroke-width="3"/>'+star(50,63,9)+holly(80,40,.9)+DOTS),
+12:svg(lavanda()),
+13:svg('<circle cx="34" cy="38" r="18" fill="#E6CB4A" stroke="#B79E22" stroke-width="3"/><circle cx="34" cy="38" r="7" fill="#0B4C96"/><rect x="46" y="34" width="40" height="9" rx="3" fill="#E6CB4A" stroke="#B79E22" stroke-width="2.5"/><rect x="68" y="43" width="7" height="12" fill="#E6CB4A" stroke="#B79E22" stroke-width="2"/><rect x="80" y="43" width="6" height="9" fill="#E6CB4A" stroke="#B79E22" stroke-width="2"/><path d="M34 20 C24 6 10 10 14 18 C18 24 30 22 34 20Z M34 20 C44 6 58 10 54 18 C50 24 38 22 34 20Z" fill="#C8402F" stroke="#08306A" stroke-width="2"/>'+star(18,62,8)+star(34,68,8)+star(50,74,8)+star(66,68,8)+star(82,62,8)+DOTS),
+14:svg('<path d="M12 18 H58 Q64 18 64 24 V46 Q64 52 58 52 H34 L22 64 V52 H18 Q12 52 12 46Z" fill="#0B4C96" stroke="#08306A" stroke-width="2.5"/><path d="M42 44 H82 Q88 44 88 50 V70 Q88 76 82 76 H78 V88 L66 76 H42 Q36 76 36 70 V50 Q36 44 42 44Z" fill="#E6CB4A" stroke="#B79E22" stroke-width="2.5"/>'+holly(38,18,.9)+star(62,60,9,'#FFFFFF')+'<path d="M22 30H50M22 38H42" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>'+DOTS),
+15:svg('<path d="M14 50 L50 18 L86 50Z" fill="#FFFFFF" stroke="#0B4C96" stroke-width="3" stroke-linejoin="round"/><rect x="22" y="48" width="56" height="38" fill="#F7F1DA" stroke="#0B4C96" stroke-width="3"/><rect x="58" y="22" width="9" height="18" fill="#0B4C96"/><rect x="34" y="58" width="16" height="16" fill="#E6CB4A" stroke="#B79E22" stroke-width="2"/><path d="M42 58V74M34 66H50" stroke="#B79E22" stroke-width="2"/><rect x="58" y="62" width="12" height="24" fill="#0B4C96"/><path d="M50 40 C42 32 36 36 38 40 C40 44 46 44 50 46 C54 44 60 44 62 40 C64 36 58 32 50 40Z" fill="#C8402F"/>'+holly(24,50,.8)+DOTS),
+16:svg('<circle cx="26" cy="26" r="11" fill="#B07A47"/><circle cx="74" cy="26" r="11" fill="#B07A47"/><circle cx="26" cy="26" r="5" fill="#F7F1DA"/><circle cx="74" cy="26" r="5" fill="#F7F1DA"/><circle cx="50" cy="48" r="28" fill="#C98F58"/><ellipse cx="50" cy="58" rx="13" ry="10" fill="#F7F1DA"/><circle cx="40" cy="44" r="3.5" fill="#1B2730"/><circle cx="60" cy="44" r="3.5" fill="#1B2730"/><ellipse cx="50" cy="55" rx="4" ry="3" fill="#1B2730"/><path d="M44 62 Q50 67 56 62" fill="none" stroke="#1B2730" stroke-width="2"/><path d="M26 76 Q50 88 74 76 L72 86 Q50 98 28 86Z" fill="#C8402F"/><path d="M30 80 L36 90M44 84 L48 94M58 84 L62 92" stroke="#FFFFFF" stroke-width="3"/>'+hat(54,24,8,1.3)),
+17:svg('<path d="M26 40 L74 22 L80 38 L32 56Z" fill="#0B4C96" stroke="#08306A" stroke-width="3" stroke-linejoin="round"/><rect x="70" y="20" width="14" height="22" rx="3" fill="#E6CB4A" stroke="#B79E22" stroke-width="2.5" transform="rotate(-20 77 31)"/><path d="M44 52 L30 88M54 48 L66 88M42 70H58" stroke="#08306A" stroke-width="4" stroke-linecap="round"/>'+star(88,9,6)+star(18,21,6)+star(60,10,4)+hat(30,46,-30,.8)+dot(14,72,2.2)+dot(84,76,2.4)),
+18:svg('<rect x="14" y="58" width="20" height="30" rx="2" fill="#0B4C96"/><rect x="40" y="40" width="20" height="48" rx="2" fill="#E6CB4A" stroke="#B79E22" stroke-width="2"/><rect x="66" y="22" width="20" height="66" rx="2" fill="#2E7D6A"/><path d="M12 58 Q24 50 36 58Z M38 40 Q50 32 62 40Z M64 22 Q76 14 88 22Z" fill="#FFFFFF"/>'+star(76,9,6)+'<path d="M10 90H92" stroke="#08306A" stroke-width="3" stroke-linecap="round"/>'+holly(26,48,.7)+DOTS),
+19:svg('<path d="M50 24 L22 52 M50 24 L78 52 M22 52 L36 80 M78 52 L64 80 M22 52 L78 52 M36 80 L64 80" stroke="#B79E22" stroke-width="3" fill="none"/><rect x="47" y="4" width="6" height="7" fill="#B79E22"/>'+[[50,24,'#C8402F'],[22,52,'#0B4C96'],[78,52,'#E6CB4A'],[36,80,'#2E7D6A'],[64,80,'#0B4C96']].map(function(b){return '<rect x="'+(b[0]-3)+'" y="'+(b[1]-20)+'" width="6" height="7" fill="#B79E22"/><circle cx="'+b[0]+'" cy="'+b[1]+'" r="12" fill="'+b[2]+'" stroke="#08306A" stroke-width="1.5" opacity=".95"/><path d="M'+(b[0]-7)+' '+(b[1]-3)+' Q'+b[0]+' '+(b[1]-9)+' '+(b[0]+7)+' '+(b[1]-3)+'" stroke="#fff" stroke-width="2" fill="none" opacity=".7"/>'}).join('')+DOTS),
+20:svg('<rect x="38" y="14" width="24" height="42" rx="12" fill="#0B4C96" stroke="#08306A" stroke-width="3"/><path d="M42 26H58M42 34H58M42 42H58" stroke="#BFD3EE" stroke-width="2.5"/><path d="M30 44 Q30 66 50 66 Q70 66 70 44" fill="none" stroke="#08306A" stroke-width="4" stroke-linecap="round"/><path d="M50 66V82M36 84H64" stroke="#08306A" stroke-width="4.5" stroke-linecap="round"/><path d="M78 24 Q88 34 78 44M86 16 Q100 34 86 52" fill="none" stroke="#B79E22" stroke-width="3" stroke-linecap="round"/>'+hat(52,15,0,1)+holly(22,78,.9)+DOTS),
+21:svg('<path d="M50 14 L74 50 H60 L82 78 H18 L40 50 H26Z" fill="#2E7D6A" stroke="#1F5A4C" stroke-width="3" stroke-linejoin="round"/><path d="M50 14 L60 29 Q50 26 40 29Z" fill="#FFFFFF"/><path d="M26 50 L34 44 L40 50Z M74 50 L66 44 L60 50Z M18 78 L30 70 L40 78Z M82 78 L70 70 L60 78Z" fill="#FFFFFF"/><rect x="45" y="78" width="10" height="12" fill="#8A5A34"/><path d="M8 92 Q30 86 50 92 T92 92" fill="none" stroke="#0B4C96" stroke-width="4"/>'+star(50,10,7)+DOTS),
+22:svg('<rect x="14" y="20" width="72" height="66" rx="6" fill="#FFFFFF" stroke="#0B4C96" stroke-width="3"/><path d="M14 38 V26 Q14 20 20 20 H80 Q86 20 86 26 V38Z" fill="#0B4C96"/><rect x="30" y="12" width="7" height="16" rx="3" fill="#E6CB4A" stroke="#B79E22" stroke-width="2"/><rect x="63" y="12" width="7" height="16" rx="3" fill="#E6CB4A" stroke="#B79E22" stroke-width="2"/>'+[50,66,82].map(function(y){return [26,42,58,74].map(function(x){return '<circle cx="'+x+'" cy="'+y+'" r="3.4" fill="#BFD3EE"/>'}).join('')}).join('')+star(58,66,9)+holly(24,86,.8)+DOTS),
+23:svg('<path d="M36 28 C30 8 66 8 64 28" fill="none" stroke="#C8402F" stroke-width="3.5" stroke-linecap="round"/><g transform="translate(36 58) rotate(-22)"><ellipse rx="19" ry="25" fill="#C7703B" stroke="#8A4A22" stroke-width="3"/><ellipse cy="-3" rx="11" ry="15" fill="none" stroke="#8A4A22" stroke-width="2.2" opacity=".75"/><path d="M-9 -16 Q0 -22 9 -16" fill="none" stroke="#E7A56E" stroke-width="3" stroke-linecap="round"/><circle cy="-20" r="3.4" fill="#8A4A22"/></g><g transform="translate(64 58) rotate(22)"><ellipse rx="19" ry="25" fill="#C7703B" stroke="#8A4A22" stroke-width="3"/><ellipse cy="-3" rx="11" ry="15" fill="none" stroke="#8A4A22" stroke-width="2.2" opacity=".75"/><path d="M-9 -16 Q0 -22 9 -16" fill="none" stroke="#E7A56E" stroke-width="3" stroke-linecap="round"/><circle cy="-20" r="3.4" fill="#8A4A22"/></g><path d="M50 20 Q40 6 32 12 Q36 22 50 20Z M50 20 Q60 6 68 12 Q64 22 50 20Z" fill="#C8402F" stroke="#8E2C20" stroke-width="1.5"/><circle cx="50" cy="20" r="3.4" fill="#8E2C20"/>'+holly(50,90,.9)+star(14,16,8)+star(88,21,6)+dot(10,60,2)+dot(92,70,2.2)),
+24:svg('<rect width="100" height="54" fill="#8CC4D8" opacity=".55"/><path d="M0 40 Q12 34 25 40 T50 40 T75 40 T100 40 V54H0Z" fill="#6FB1CC" opacity=".8"/><path d="M0 54 H100 V100 H0Z" fill="#F3E6C2"/><path d="M0 54 Q25 50 50 54 T100 54" fill="none" stroke="#FFFFFF" stroke-width="3"/><polygon points="50,40 57.9,59.1 78.5,60.7 62.8,74.2 67.6,94.3 50,83.5 32.4,94.3 37.2,74.2 21.5,60.7 42.1,59.1" fill="#EAD7AE" stroke="#C9AE74" stroke-width="2.5" stroke-linejoin="round"/><circle cx="46" cy="66" r="1.6" fill="#C9AE74"/><circle cx="54" cy="72" r="1.6" fill="#C9AE74"/><circle cx="50" cy="60" r="1.6" fill="#C9AE74"/>'+hat(58,52,22,1.9)+'<path d="M14 90 Q50 96 86 90" stroke="#E2D2A2" stroke-width="3" fill="none"/>'+star(18,21,8,'#FFFFFF')+star(84,18,6,'#FFFFFF'))
+};
+var COLORS=[['#0B4C96','#0A3F7E','#E6CB4A'],['#E2C443','#C9AC2E','#0B4C96'],['#F7F1DA','#E6DDB9','#C8402F'],['#2E7D6A','#27695A','#E6CB4A'],['#BFD3EE','#A9C3E6','#0B4C96'],['#08306A','#06255A','#C8402F']];
+function caixa(n){var c=COLORS[(n-1)%6],bow='M50 22 C34 2 18 8 26 20 C31 28 44 26 50 22Z M50 22 C66 2 82 8 74 20 C69 28 56 26 50 22Z';
+  return '<svg class="caixa" viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="96" rx="38" ry="3" fill="rgba(0,0,0,.22)"/><rect x="12" y="38" width="76" height="56" rx="4" fill="'+c[0]+'"/><rect x="12" y="38" width="76" height="9" fill="#000" opacity=".12"/><rect x="7" y="24" width="86" height="18" rx="4" fill="'+c[1]+'"/><rect x="44" y="24" width="12" height="70" fill="'+c[2]+'"/><path d="'+bow+'" fill="'+c[2]+'" stroke="rgba(0,0,0,.28)" stroke-width="1.6" stroke-linejoin="round"/><circle cx="50" cy="22" r="5" fill="'+c[2]+'" stroke="rgba(0,0,0,.28)" stroke-width="1.6"/><circle cx="50" cy="67" r="17" fill="#fff" stroke="'+c[2]+'" stroke-width="3.5"/><text x="50" y="68" text-anchor="middle" dominant-baseline="central" style="font-family:Archivo,Arial Narrow,Arial;font-weight:800;font-stretch:62%;font-size:25px" fill="#08306A">'+n+'</text></svg>'}
+
+/* Garlanda */
+(function(){var o='<svg class="garlanda" viewBox="0 0 1600 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 Q100 50 200 4 T400 4 T600 4 T800 4 T1000 4 T1200 4 T1400 4 T1600 4" fill="none" stroke="#082A5E" stroke-width="2.5" vector-effect="non-scaling-stroke"/>',cols=['#E6CB4A','#FFFFFF','#8FB8EC','#E6CB4A','#E6CB4A','#FFFFFF','#8FB8EC','#E6CB4A','#E6CB4A'],i,x,y;
+  for(i=0;i<24;i++){x=50+i*50+Math.floor(i/3)*50;if(x>1560)break;y=[29.2,35,29.2][i%3];o+='<g><ellipse cx="'+x+'" cy="'+y+'" rx="5" ry="7" fill="'+cols[i%9]+'"/><ellipse cx="'+x+'" cy="'+y+'" rx="12" ry="14" fill="'+cols[i%9]+'" opacity=".25"/></g>'}
+  document.getElementById('garlanda').innerHTML=o+'</svg>'})();
+
+/* Bola de neu */
+(function(){var d='',x,y;for(x=56;x<=110;x+=6)for(y=116;y<=164;y+=6)d+='<circle cx="'+x+'" cy="'+y+'" r="1.3" fill="#B9B6FF"/>';
+var fl='';[[60,40,2.4,0,6],[84,30,1.8,2,7],[112,44,2.6,4,6.5],[150,30,2,1,7.5],[176,40,2.4,3,6],[210,36,2,5,7],[236,48,2.6,2.5,6.5],[72,70,2,1.5,7],[130,60,1.8,3.5,6],[198,66,2.2,.5,6.8],[100,90,2.4,4.5,7.2],[160,86,2,2.8,6.2],[226,100,1.8,1.2,7],[50,100,2.2,3.2,6.6]].map(function(f){return '<circle class="fl" cx="'+f[0]+'" cy="'+f[1]+'" r="'+f[2]+'" style="animation-delay:-'+f[3]+'s;animation-duration:'+f[4]+'s"/>'}).join('');
+document.getElementById('globus').innerHTML='<svg class="globus" viewBox="0 0 280 318" role="img" aria-label="Bola de neu amb l\'arbre de Nadal de la plaça de Sant Francesc i l\'església il·luminada"><defs><radialGradient id="vi" cx="35%" cy="28%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".4"/><stop offset=".5" stop-color="#CFE0F6" stop-opacity=".05"/><stop offset="1" stop-color="#9DBDE8" stop-opacity=".22"/></radialGradient><linearGradient id="ni" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16408F"/><stop offset="1" stop-color="#0A2358"/></linearGradient><radialGradient id="ll" cx="30%" cy="85%" r="60%"><stop offset="0" stop-color="#F6C453" stop-opacity=".85"/><stop offset="1" stop-color="#F6C453" stop-opacity="0"/></radialGradient><clipPath id="cb"><circle cx="140" cy="132" r="112"/></clipPath><clipPath id="con"><path d="M190 44 L236 204 H144Z"/></clipPath></defs><circle cx="140" cy="132" r="112" fill="url(#ni)"/><g clip-path="url(#cb)"><rect x="104" y="64" width="12" height="40" fill="#E8DCC0"/><rect x="108" y="54" width="4" height="14" fill="#E8DCC0"/><path d="M106 60H114" stroke="#E8DCC0" stroke-width="3"/><path d="M44 104 H122 V210 H44Z" fill="#F4EEDC"/><path d="M122 110 L150 120 V210 H122Z" fill="#8A6A3A"/><rect x="54" y="114" width="58" height="58" fill="#3B3FA8"/>'+d+'<path d="M66 210 V190 Q66 176 78 176 Q90 176 90 190 V210Z" fill="#5B3A1E"/><rect x="30" y="196" width="220" height="40" fill="url(#ll)"/><path d="M86 114 L96 100 L100 108Z" fill="#fff"/><path d="M0 204 H280 V300 H0Z" fill="#2B2F66"/><path d="M0 204 Q70 196 140 204 T280 200" fill="none" stroke="#F6C453" stroke-width="2" opacity=".6"/><path d="M144 204 H236 L240 214 H140Z" fill="#E9E2CC" opacity=".25"/><g><rect x="30" y="170" width="5" height="40" fill="#4A3426"/><circle cx="26" cy="160" r="18" fill="#41603F"/><circle cx="42" cy="166" r="14" fill="#35523A"/></g><path d="M190 44 L236 204 H144Z" fill="#14503F"/><g clip-path="url(#con)"><path d="M181 110 H199 M172 140 H208 M163 170 H217 M154 200 H226" stroke="#EDEBDD" stroke-width="5"/><circle cx="176" cy="92" r="1.4" fill="#fff"/><circle cx="196" cy="84" r="1.4" fill="#fff"/><circle cx="204" cy="110" r="1.4" fill="#fff"/><circle cx="170" cy="134" r="1.4" fill="#fff"/><circle cx="212" cy="126" r="1.4" fill="#fff"/><circle cx="200" cy="152" r="1.4" fill="#fff"/><circle cx="166" cy="180" r="1.4" fill="#fff"/><circle cx="214" cy="176" r="1.4" fill="#fff"/><circle cx="190" cy="100" r="4" fill="none" stroke="#fff" stroke-width="1.2"/><circle cx="180" cy="142" r="4" fill="none" stroke="#fff" stroke-width="1.2"/><circle cx="208" cy="140" r="4" fill="none" stroke="#fff" stroke-width="1.2"/><circle cx="196" cy="168" r="4" fill="none" stroke="#fff" stroke-width="1.2"/><circle cx="172" cy="188" r="4" fill="none" stroke="#fff" stroke-width="1.2"/></g><path d="M190 44 L236 204 H144Z" fill="none" stroke="#2F7A63" stroke-width="2"/><g transform="translate(190 38)"><g stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M0 -14V14M-14 0H14M-10 -10L10 10M10 -10L-10 10"/></g><circle r="3.4" fill="#9FD0FF"/></g><g stroke="#A8743F" stroke-width="5"><path d="M118 210 V196M126 210 V194M134 210 V196M142 210 V194M236 210 V196M244 210 V194"/></g><g class="flocs" fill="#fff">'+fl+'</g><g fill="#fff"><circle cx="70" cy="70" r="2.6"/><circle cx="246" cy="62" r="2.2"/><circle cx="96" cy="120" r="1.8"/><circle cx="52" cy="140" r="2"/><circle cx="252" cy="132" r="2.4"/><circle cx="150" cy="60" r="1.8"/></g></g><circle cx="140" cy="132" r="112" fill="url(#vi)"/><circle cx="140" cy="132" r="110.5" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3"/><ellipse cx="96" cy="66" rx="38" ry="19" transform="rotate(-38 96 66)" fill="#fff" opacity=".5"/><ellipse cx="86" cy="52" rx="9" ry="4.5" transform="rotate(-38 86 52)" fill="#fff" opacity=".85"/><path d="M26 226 Q140 258 254 226 L266 280 Q140 316 14 280Z" fill="#F7F1DA"/><path d="M26 226 Q140 258 254 226" fill="none" stroke="#E6CB4A" stroke-width="6"/><path d="M14 280 Q140 316 266 280" fill="none" stroke="#E6CB4A" stroke-width="3" opacity=".7"/><text x="140" y="283" text-anchor="middle" font-family="Archivo,Arial Narrow,Arial" font-weight="800" font-stretch="62%" font-size="38" fill="#0B4C96" textLength="196" lengthAdjust="spacingAndGlyphs">FORMENTERA</text></svg>'})();
+
+var TIPUS={
+  pildora:{nom:"Píldora d'1 minut",cls:'t-pildora',curt:'Píldora'},
+  info:{nom:'Infografia de 5 idees',cls:'t-info',curt:'Infografia'},
+  guia:{nom:'Guia',cls:'t-guia',curt:'Guia'},
+  especial:{nom:'Regal especial',cls:'t-especial',curt:'Especial'}
+};
+var DIES=[
+ [1,'pildora',"Formentera, una illa que aprèn",'la comunitat educativa de l\'illa'],
+ [2,'info',"Què és l'èxit per al CEP",'el CEIP Mestre Lluís Andreu i el Dr. Tirado'],
+ [3,'guia',"L'avaluació al servei de l'aprenentatge",'el Dr. Tirado'],
+ [4,'info',"Avaluar el Pla Lector",'l\'IES Marc Ferrer'],
+ [5,'pildora',"Què avaluar i com decidir",'el CEIP Sant Ferran de ses Roques'],
+ [6,'info',"FP en acció",'el professorat de FP de l\'IES Marc Ferrer'],
+ [7,'especial',"Gravats de Formentera",'tota l\'illa, que els inspira'],
+ [8,'pildora',"El vincle entre docents, escola i família",'Rosa Miralles i el Col·legi Virgen Milagrosa'],
+ [9,'info',"Jornades d'estudis locals Joan Marí Cardona",'les persones que hi han participat'],
+ [10,'guia',"Formentera passa a passa",'el professorat que aprèn del medi proper'],
+ [11,'info',"Materials de Carlos Gómez",'Carlos Gómez i el CEIP Mestre Lluís Andreu'],
+ [12,'guia',"L'ApS a l'illa de Formentera",'els tres centres de l\'ApS, el Parc Natural i el Consell'],
+ [13,'info',"Cinc claus de l'ApS",'Carme Frau'],
+ [14,'pildora',"Tutoria entre iguals",'els centres del programa'],
+ [15,'info',"Xarxa educativa famílies i docents",'famílies, docents i Benestar Social del Consell'],
+ [16,'guia',"Escoletes: la mirada Pikler",'les escoletes de l\'illa'],
+ [17,'info',"Talaia: mesurar l'efecte de la formació",'l\'SFPP i els centres'],
+ [18,'info',"Formentera educativa en xifres",'tota la comunitat educativa'],
+ [19,'guia',"Formació en xarxa 2026-27",'tot el professorat'],
+ [20,'pildora',"La xerrada de Pilar Daviu",'Pilar Daviu'],
+ [21,'info',"CEP, Consell i Parc Natural",'el Consell de Formentera i el Parc Natural'],
+ [22,'guia',"Formacions de gener a juny",'tot el professorat'],
+ [23,'especial',"Gràcies als centres",'tots els centres i escoletes'],
+ [24,'especial',"Bon Nadal",'tota la comunitat educativa']
+];
+var AGENDA={1:"18:00 encesa de l'enllumenat a la plaça de la Constitució i, a les 18:30, obertura del Mercat de Nadal amb les casetes.",
+9:"19:00 inauguració de l'exposició col·lectiva de Nadal a l'Ajuntament Vell.",
+10:"17:30 Cantam Nadales a la Sala de Cultura, amb alumnat de diversos centres, i xocolatada amb torta dolça.",
+13:"18:00 cantada de Nadal amb cantadors de l'illa, a la plaça de la Constitució.",
+15:"Els patges reials visiten els centres educatius, i concert de Nadal de l'Escola de Música i Dansa a l'església de Sant Francesc.",
+16:"Els patges reials visiten els centres educatius, i concert de Nadal del Conservatori a l'església de Sant Francesc.",
+17:"Visita de Pare Noel a la Sala de Cultura (16:30 i 18:30). Cal reservar a entradesformentera.cat.",
+18:"16:30 betlem vivent amb l'alumnat del Col·legi Virgen Milagrosa, a la Sala de Cultura.",
+24:"Caramelles de Nadal a les esglésies de Sant Francesc, Sant Ferran i el Pilar de la Mola."};
+var avui=0, graella=document.getElementById('graella');
+function realDay(){var d=new Date();if(d.getFullYear()===2026&&d.getMonth()===11)return Math.min(d.getDate(),24);if(d.getFullYear()>2026)return 24;return 0}
+function pinta(){
+  var html='';
+  DIES.forEach(function(d){
+    var n=d[0],t=TIPUS[d[1]],obert=n<=avui,esAvui=n===avui;
+    var cls='porta '+(obert?'oberta':'tancada')+(esAvui?' avui':'')+(obert?'':' futura');
+    var etq=obert?('Regal del dia '+n+': '+d[2]+'. '+t.nom+'.'):('Dia '+n+'. Es pot obrir l\''+n+' de desembre.');
+    html+='<li><button class="'+cls+'" data-n="'+n+'" aria-label="'+etq+'"><span class="interior"><span class="nb">'+n+'</span><span class="icona">'+ICONS[n]+'</span><span class="etiqueta '+t.cls+'"><span>'+t.curt+'</span><span class="dia">'+n+'</span></span></span><span class="tapa" aria-hidden="true">'+caixa(n)+'</span></button></li>';
+  });
+  graella.innerHTML=html;
+  document.getElementById('estat').innerHTML=avui===0?"El primer regal s'obre l'<b>1 de desembre</b>.":"Avui és <b>"+avui+" de desembre</b>. Tens <b>"+avui+(avui===1?" regal obert":" regals oberts")+"</b>.";
+}
+var avisEl=document.getElementById('avis'),avisT;
+function avis(m){avisEl.textContent=m;avisEl.classList.add('visible');clearTimeout(avisT);avisT=setTimeout(function(){avisEl.classList.remove('visible')},2600)}
+var vel=document.getElementById('vel'),ultim=null;
+function obre(n){
+  var d=DIES[n-1],t=TIPUS[d[1]],tag=document.getElementById('peca-tag');
+  tag.textContent=t.nom;tag.className='pastilla '+t.cls;
+  document.getElementById('peca-dia').textContent=n+' de desembre';
+  document.getElementById('peca-titol').textContent=d[2];
+  document.getElementById('peca-gracies').innerHTML='Gràcies a <b>'+d[3]+'</b>.';
+  document.getElementById('peca-img').innerHTML=ICONS[n];
+  var il=document.getElementById('peca-illa');if(AGENDA[n]){il.innerHTML='<b>Avui a l\'illa.</b> '+AGENDA[n];il.hidden=false}else{il.hidden=true}
+  document.getElementById('peca-nota').textContent="La peça d'aquest dia es publicarà aquí. Torna-hi aviat.";
+  vel.classList.add('visible');vel.setAttribute('aria-hidden','false');
+  document.getElementById('peca-tanca').focus();
+}
+function tanca(){vel.classList.remove('visible');vel.setAttribute('aria-hidden','true');if(ultim)ultim.focus()}
+graella.addEventListener('click',function(e){var b=e.target.closest('.porta');if(!b)return;var n=+b.getAttribute('data-n');ultim=b;if(n<=avui)obre(n);else avis("Aquest regal s'obre l'"+n+" de desembre.")});
+document.getElementById('peca-tanca').addEventListener('click',tanca);
+vel.addEventListener('click',function(e){if(e.target===vel)tanca()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&vel.classList.contains('visible'))tanca()});
+(function(){var n=document.getElementById('neu'),h='',i,b,s;for(i=0;i<38;i++){b=i%3===0;s=b?(6+Math.round(Math.random()*14)):(4+Math.round(Math.random()*12));h+='<i'+(b?' class="b"':'')+' style="left:'+(Math.random()*100).toFixed(1)+'%;width:'+s+'px;height:'+s+'px;opacity:'+(.4+Math.random()*.5).toFixed(2)+';animation-duration:'+(14+Math.random()*18).toFixed(1)+'s;animation-delay:-'+(Math.random()*30).toFixed(1)+'s;--dx:'+Math.round(Math.random()*60-30)+'px"></i>'}n.innerHTML=h})();
+function compteEnrere(){var r=new Date(),nad=new Date(2026,11,25),d=Math.ceil((nad-new Date(r.getFullYear(),r.getMonth(),r.getDate()))/864e5),nm=document.getElementById('boia-num'),tx=document.getElementById('boia-txt');if(d<=0){nm.textContent='';tx.textContent='Bon Nadal!';return}nm.textContent=d;tx.textContent=d===1?'dia per a Nadal':'dies per a Nadal'}
+avui=realDay();pinta();compteEnrere();
+</script>
+</body>
+</html>
