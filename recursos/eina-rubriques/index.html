@@ -48,6 +48,37 @@ button:disabled{opacity:.4;cursor:default}
 .cell .p{font-size:12px;font-weight:700}
 .foot{margin-top:10px;font-size:12px;color:var(--grey)}
 .empty{color:#7A86A3;font-style:italic}
+
+#cur{margin:20px 24px 0}
+#cur .intro{font-size:14px;color:var(--grey);margin:0 0 10px;max-width:760px}
+.tabs{display:flex;gap:6px;border-bottom:2px solid var(--line);margin-bottom:12px}
+.tabs button{border:0;border-radius:7px 7px 0 0;background:#EDF1F8;padding:8px 14px}
+.tabs button.on{background:var(--navy);color:#fff}
+#cur details.ce{border:1px solid var(--line);border-radius:8px;margin:8px 0;padding:6px 10px;background:#fff}
+#cur details.ce>summary{cursor:pointer;font-size:13.5px;font-weight:500}
+.ca{margin:8px 0 8px 4px;padding-left:10px;border-left:3px solid var(--gold)}
+.calab{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;font-weight:400;color:var(--ink);margin:0;cursor:pointer}
+.calab input{margin-top:3px;flex:none}
+details.acl{margin:4px 0 0 24px;font-size:12.5px;color:var(--grey)}
+details.acl summary{cursor:pointer;font-weight:600}
+details.acl ul{margin:4px 0 0;padding-left:18px}
+.sel{margin:12px 0 4px;font-size:13px}
+.chips{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.chips li{background:#EDF1F8;border-radius:999px;padding:3px 4px 3px 10px;font-size:12px;display:flex;gap:6px;align-items:center}
+.chips button.sm{border-radius:999px;padding:0 7px}
+.chipsrow{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+button.chip{border-radius:999px;background:#fff;padding:5px 11px;font-size:12.5px}
+.label2{font-size:12px;font-weight:600;color:var(--grey);margin-top:12px}
+.h3b{font-size:14px;margin:14px 0 6px;color:var(--navy)}
+.frag{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8px 0;background:#fff}
+.frag .cit{font-size:12.5px;color:var(--navy)}.frag .bo{color:var(--grey)}
+.frag p{margin:6px 0;font-size:13.5px}
+.frag .incl{display:inline-flex;gap:6px;align-items:center;font-weight:500;margin:0}
+mark{background:#FFF1BD;padding:0 1px}
+.pbox{border-top:2px solid var(--line);margin-top:14px;padding-top:4px}
+#cur textarea[readonly]{margin-top:8px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;background:#F6F8FC}
+details.bones{margin-top:14px;font-size:13px;color:var(--grey)}details.bones summary{cursor:pointer;font-weight:600;color:var(--navy)}
+details.crit{margin:6px 0;font-size:12.5px;color:var(--grey)}details.crit summary{cursor:pointer;font-weight:600}details.crit p{white-space:pre-line;margin:4px 0}
 </style>
 </head>
 <body>
@@ -57,6 +88,7 @@ button:disabled{opacity:.4;cursor:default}
 <h1>Creador de rúbriques</h1>
 <p>Escriu les dimensions i els descriptors, tria un color per a cada dimensió i descarrega la rúbrica en Word, Excel o CSV. Pesos i nivells són decisió vostra: l'eina només fa la puntuació (pes × nivell ÷ 4) i la maqueta.</p>
 </header>
+<section class="panel" id="cur" aria-label="Criteris del currículum i normes d'avaluació"></section>
 <main>
 <section class="panel" id="ed" aria-label="Editor"></section>
 <section class="panel prev" aria-label="Vista prèvia"><h2>Vista prèvia</h2><div id="pv"></div></section>
@@ -111,7 +143,7 @@ button:disabled{opacity:.4;cursor:default}
     if (x && Array.isArray(x.nivells) && x.nivells.length === 4) m.nivells = x.nivells.map((v, i) => s(v, 60) || NIVELLS[i]);
     const ds = x && Array.isArray(x.dims) ? x.dims.slice(0, 12) : [];
     m.dims = ds.map((d) => ({
-      nom: s(d && d.nom, 120), pes: num(d && d.pes), ref: s(d && d.ref, 80),
+      nom: s(d && d.nom, 120), pes: num(d && d.pes), ref: s(d && d.ref, 80), crit: s(d && d.crit, 4000),
       color: PALETTES.some((p) => p.id === (d && d.color)) ? d.color : 'blau',
       descs: [0, 1, 2, 3].map((i) => s(d && Array.isArray(d.descs) ? d.descs[i] : '', 600)),
     }));
@@ -205,7 +237,7 @@ function editor(){
   sel.addEventListener('change',()=>{d.color=sel.value;box.style.borderLeftColor='#'+C.pal(d.color).d;save();preview();});
   box.append(el('div',{class:'top'},el('strong',{text:'Dimensió '+(k+1)}),
    el('span',{},el('button',{class:'sm',type:'button',text:'↑',title:'Pujar',disabled:k===0?'':null,onclick:()=>mv(k,-1)}),' ',el('button',{class:'sm',type:'button',text:'↓',title:'Baixar',disabled:k===M.dims.length-1?'':null,onclick:()=>mv(k,1)}),' ',el('button',{class:'sm',type:'button',text:'Esborra',onclick:()=>{M.dims.splice(k,1);if(!M.dims.length)M.dims=C.buida().dims;save();render();}}))),
-   field('Nom de la dimensió',d.nom,v=>d.nom=v),
+   field('Nom de la dimensió',d.nom,v=>d.nom=v),d.crit?el('details',{class:'crit'},el('summary',{text:'Text oficial del criteri'}),el('p',{text:d.crit})):null,
    el('div',{class:'row'},field('Pes',d.pes,v=>d.pes=v,{type:'number',step:'0.5',min:0}),field('Referent (criteri, CA…)',d.ref,v=>d.ref=v),el('div',{},el('label',{text:'Color'}),sel)));
   d.descs.forEach((t,i)=>box.append(field('Nivell '+(i+1)+' · '+(M.nivells[i]||''),t,v=>d.descs[i]=v,{area:true})));
   ed.append(box);});
@@ -245,11 +277,15 @@ function buttons(){const ex=$('#ex');if(!ex)return;ex.replaceChildren();
  if(!dl)say("Les descàrregues no estan disponibles en aquest visor. Podeu fer servir la vista prèvia o obrir l'eina en un navegador.");}
 function render(){editor();preview();}
 load();render();
+window.RubricApp={model:()=>M,add(list){const blank=M.dims.length===1&&!M.dims[0].nom&&M.dims[0].descs.every(x=>!x);if(blank)M.dims=[];let n=0;for(const d of list){if(M.dims.length>=12)break;M.dims.push({nom:d.nom||'',pes:2,ref:d.ref||'',crit:d.crit||'',color:C.PALETTES[M.dims.length%C.PALETTES.length].id,descs:['','','','']});n++;}save();render();return n;}};
 (async()=>{try{dl=window.claude&&await window.claude.use('downloads');}catch(e){dl=null;}
 if(!dl){dl={save:async({filename,data})=>{const T={docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',csv:'text/csv;charset=utf-8',json:'application/json'};const ext=filename.split('.').pop();const b=data instanceof Blob?data:new Blob([data],{type:T[ext]||'application/octet-stream'});const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);}};}
 buttons();})();
 })();
 
 </script>
+<script src="dades-curriculum.js"></script>
+<script src="dades-normativa.js"></script>
+<script src="consulta.js"></script>
 </body>
 </html>
