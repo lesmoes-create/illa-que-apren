@@ -1,6 +1,7 @@
 # Comprovació setmanal de les webs externes del CEP de Formentera
 # Protocol: /supervisio-web/Protocol_supervisio_web_CEP.md (projecte de Claude)
-# Revisa: aquest repositori (itineraris) i les pàgines publicades de cepformentera.github.io
+# Revisa: aquest repositori (itineraris) i el calendari d'Advent publicat a cepformentera.github.io
+# Si una adreça de la llista dona 404, lychee atura tota la comprovació: afegir-ne de noves només quan ja estiguin publicades.
 # No revisa cepformentera.caib.es: des de fora de la xarxa de la Conselleria no respon.
 name: Comprovacio web
 on:
@@ -26,7 +27,6 @@ jobs:
             --exclude "cepformentera\.caib\.es"
             --exclude "intranet\.caib\.es"
             "./**/*.html"
-            "https://cepformentera.github.io/"
             "https://cepformentera.github.io/calendari-advent-2026/"
           output: ./lychee/out.md
           fail: false
