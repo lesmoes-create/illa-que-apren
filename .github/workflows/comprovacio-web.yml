@@ -2,7 +2,9 @@
 # Protocol: /supervisio-web/Protocol_supervisio_web_CEP.md (projecte de Claude)
 # Revisa: aquest repositori (itineraris) i el calendari d'Advent publicat a cepformentera.github.io
 # Si una adreça de la llista dona 404, lychee atura tota la comprovació: afegir-ne de noves només quan ja estiguin publicades.
-# No revisa cepformentera.caib.es: des de fora de la xarxa de la Conselleria no respon.
+# No revisa cepformentera.caib.es ni redols.caib.es: des de fora de la xarxa de la Conselleria no responen.
+# Accepta 403 i 429: molts webs (DOI, editorials) bloquegen robots però funcionen al navegador.
+# Exclou player.vimeo.com: el reproductor incrustat respon 401 a robots però es veu bé a la pàgina.
 name: Comprovacio web
 on:
   schedule:
@@ -23,7 +25,10 @@ jobs:
         uses: lycheeverse/lychee-action@v2
         with:
           args: >-
-            --no-progress --max-concurrency 4 --timeout 30
+            --no-progress --max-concurrency 4 --timeout 30 --max-retries 2
+            --accept "200..=299,403,429"
+            --exclude "player\.vimeo\.com"
+            --exclude "redols\.caib\.es"
             --exclude "cepformentera\.caib\.es"
             --exclude "intranet\.caib\.es"
             "./**/*.html"
