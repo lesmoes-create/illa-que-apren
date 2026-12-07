@@ -1,0 +1,47 @@
+# Comprovació setmanal de les webs externes del CEP de Formentera
+# Protocol: /supervisio-web/Protocol_supervisio_web_CEP.md (projecte de Claude)
+# Revisa: aquest repositori (itineraris) i les pàgines publicades de cepformentera.github.io
+# No revisa cepformentera.caib.es: des de fora de la xarxa de la Conselleria no respon.
+name: Comprovacio web
+on:
+  schedule:
+    - cron: "0 6 * * 1"   # dilluns 06:00 UTC = 07:00 a Formentera (hivern)
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  comprovar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Enllacos trencats
+        id: lychee
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress --max-concurrency 4 --timeout 30
+            --exclude "cepformentera\.caib\.es"
+            --exclude "intranet\.caib\.es"
+            "./**/*.html"
+            "https://cepformentera.github.io/"
+            "https://cepformentera.github.io/calendari-advent-2026/"
+          output: ./lychee/out.md
+          fail: false
+      - name: Textos de prova oblidats
+        run: |
+          mkdir -p lychee
+          if grep -rIn --include="*.html" -E "TODO|lorem ipsum|XXX" . ; then
+            echo "## Textos de prova trobats" >> lychee/out.md
+            grep -rIn --include="*.html" -E "TODO|lorem ipsum|XXX" . >> lychee/out.md
+            echo "PROBLEMES=1" >> $GITHUB_ENV
+          fi
+      - name: Obrir avis si hi ha errors
+        if: steps.lychee.outputs.exit_code != 0 || env.PROBLEMES == '1'
+        uses: peter-evans/create-issue-from-file@v5
+        with:
+          title: "Comprovacio web: hi ha errors per revisar"
+          content-filepath: ./lychee/out.md
+          labels: revisio-web
