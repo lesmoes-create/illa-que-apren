@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sessió 2 · Acció tutorial. Vincles emocionals</title>
-<meta name="description" content="Ordre del dia de la sessió 2 de la formació 365, Acció tutorial. Vincles emocionals, al CCEIP Verge Miracolosa. 9 de desembre de 2026.">
+<title>Sessió 3 · Acció tutorial. Vincles emocionals</title>
+<meta name="description" content="Ordre del dia de la sessió 3 de la formació 365, Acció tutorial. Vincles emocionals, al CCEIP Verge Miracolosa. 9 de desembre de 2026.">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Caveat:wght@500&display=swap" rel="stylesheet">
 <style>
 @page{size:1280px 720px;margin:0}
@@ -53,6 +53,34 @@ h2 .t{font-size:24px;font-weight:600;background:var(--sb);color:var(--b);border-
 .qr{display:flex;gap:28px;align-items:center}
 .qr figure{margin:0;text-align:center;font-size:22px;font-weight:600;color:var(--bd)}
 .qr img{width:180px;height:180px;display:block;background:#fff;border-radius:12px;padding:8px}
+/* acces */
+.acc{display:grid;grid-template-columns:1fr 1fr;gap:32px;flex:1;min-height:0;margin-bottom:34px}
+.acc .card{display:grid;grid-template-columns:280px 1fr;grid-template-rows:1fr auto;column-gap:26px;row-gap:10px;align-items:center;padding:26px 28px}
+.acc img{width:280px;height:280px;background:#fff;border-radius:16px;padding:10px}
+.acc h3{font-size:40px;margin-bottom:10px}
+.acc p{font-size:22px;color:var(--mut)}
+.acc .u{grid-column:1/-1;font-size:17px;font-weight:600;color:var(--b);margin:0}
+/* itinerari */
+.it{position:relative;height:172px;margin:0 0 8px}
+.it ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,1fr);position:relative;z-index:1}
+.it .ln{position:absolute;left:7%;right:7%;top:34px;border-top:5px dashed #B79D1E;z-index:0}
+.it .ln b{position:absolute;left:0;top:-5px;width:33.4%;border-top:5px solid #004B99}
+.it li{text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}
+.it .dot{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;font:700 30px 'Barlow Condensed';background:#fff;color:#004B99;border:4px solid #004B99}
+.it .dot svg{width:34px;height:34px}
+.it .f .dot{background:#004B99;color:#fff}
+.it .a .dot{width:84px;height:84px;margin-top:-8px;background:#E0566B;border-color:#E0566B;color:#fff;font-size:38px}
+.it .m .dot{background:#B79D1E;border-color:#B79D1E;color:#fff}
+.it time{font:600 24px 'Barlow Condensed';color:#003570}
+.it span{font-size:17px;line-height:1.2;color:#4f5b78}
+.it .a time,.it .a span{color:#E0566B;font-weight:700}
+.goal{flex:1;min-height:0;margin-bottom:34px;background:#F3EEDB;border-radius:22px;padding:18px 30px;display:grid;grid-template-columns:1fr 1fr;column-gap:36px;align-content:start}
+.goal h3{font-size:30px;font-weight:600;display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.goal h3 svg{width:30px;height:30px;color:#8F7A14}
+.goal ul{margin:0;padding-left:20px;font-size:17px;line-height:1.25}
+.goal li{margin-bottom:3px}
+.goal li::marker{color:#8F7A14}
+.goal .src{grid-column:1/-1;font-size:14px;color:#4f5b78;margin:4px 0 0}
 /* nav */
 .nav{position:fixed;right:16px;bottom:16px;display:flex;gap:8px;z-index:9}
 .nav button{font:600 16px Barlow;border:0;border-radius:30px;padding:10px 16px;background:#fff;color:var(--bd);cursor:pointer;min-height:44px}
@@ -117,13 +145,54 @@ body.present .s.on{display:flex}
   <path d="M20 17l0 3" /></symbol><symbol id="i-door-enter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 12v.01" />
   <path d="M3 21h18" />
   <path d="M5 21v-16a2 2 0 0 1 2 -2h6m4 10.5v7.5" />
-  <path d="M21 7h-7m3 -3l-3 3l3 3" /></symbol></svg>
+  <path d="M21 7h-7m3 -3l-3 3l3 3" /></symbol><symbol id="i-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5a5 5 0 0 1 7 0a5 5 0 0 0 7 0v9a5 5 0 0 1 -7 0a5 5 0 0 0 -7 0v-9z" />
+  <path d="M5 21v-7" /></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5l10 -10" /></symbol><symbol id="i-route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+  <path d="M19 7a2 2 0 1 0 0 -4a2 2 0 0 0 0 4z" />
+  <path d="M11 19h5.5a3.5 3.5 0 0 0 0 -7h-8a3.5 3.5 0 0 1 0 -7h4.5" /></symbol></svg>
 <div class="deck">
 
 <section class="s cover">
  <div class="lg"><img src="../../../assets/logos/vm.png" alt="Col·legi Virgen Milagrosa"><img src="../../../assets/logos/cep-formentera.png" alt="CEP de Formentera"></div>
  <div class="bd"><div><div class="k">Formació en centre 365</div><h1>Acció tutorial.<br>Vincles emocionals</h1><p>Dimecres 9 de desembre de 2026 · 15:15 a 17:15</p></div>
- <div class="num"><div><span>Sessió</span><b>2</b><span>al centre</span></div></div></div>
+ <div class="num"><div><span>Sessió</span><b>3</b><span>9 de desembre</span></div></div></div>
+</section>
+
+<section class="s">
+ <h2>Accés a la formació</h2><p class="sub">Escaneja'ls ara amb el mòbil. No cal xarxa de la Conselleria.</p>
+ <div class="acc">
+  <div class="card"><img src="../../quadern-tutor/qr-quadern-del-tutor.png" alt="QR del quadern del tutor"><div><h3>El quadern del tutor</h3><p>Per omplir al mòbil, instal·lar o imprimir en A4 i A5.</p></div><p class="u">lesmoes-create.github.io/illa-que-apren/recursos/quadern-tutor/</p></div>
+  <div class="card o"><img src="../../quadern-tutor/qr-formacio-365.png" alt="QR de la pàgina de la formació 365"><div><h3>La formació 365</h3><p>Itinerari, sessions, materials i presentacions.</p></div><p class="u">lesmoes-create.github.io/illa-que-apren/espai/365.html</p></div>
+ </div>
+ <div class="foot"><div class="l"><img src="../../../assets/logos/vm.png" alt=""><img src="../../../assets/logos/cep-formentera.png" alt=""></div><span>Acció tutorial. Vincles emocionals · Sessió 3 · 9/12/2026</span></div>
+</section>
+
+<section class="s">
+ <h2>L'itinerari <span class="t">Som a l'etapa 3 de 7</span></h2>
+ <div class="it"><div class="ln"><b></b></div><ol>
+  <li class="f"><div class="dot"><svg><use href="#i-check"/></svg></div><time>09/11</time><span>Ponència<br>amb Rosa</span></li>
+  <li class="f"><div class="dot"><svg><use href="#i-check"/></svg></div><time>10/11</time><span>Ponència<br>amb Rosa</span></li>
+  <li class="a"><div class="dot">3</div><time>09/12 · Avui</time><span>Roleplay i<br>quadern</span></li>
+  <li><div class="dot">4</div><time>13/01</time><span>Tancam els<br>acords de centre</span></li>
+  <li><div class="dot">5</div><time>10/02</time><span>Formació<br>al centre</span></li>
+  <li><div class="dot">6</div><time>10/03</time><span>Ponència en línia<br>amb Rosa</span></li>
+  <li class="m"><div class="dot"><svg><use href="#i-flag"/></svg></div><time>11/03 · Meta</time><span>Reflexions<br>finals</span></li>
+ </ol></div>
+ <div class="goal">
+  <div><h3><svg><use href="#i-flag"/></svg>Objectius</h3><ul>
+   <li>Potenciar la competència emocional del professorat per afavorir un clima escolar positiu i millorar la relació i comunicació amb les famílies del centre.</li>
+   <li>Proporcionar eines pràctiques d'acció tutorial, escolta activa, resolució de conflictes i comunicació no violenta.</li>
+   <li>Impulsar estratègies de participació i col·laboració entre l'escola i les famílies per acompanyar el desenvolupament emocional de l'alumnat de manera coherent.</li>
+   <li>Promoure el treball col·laboratiu entre l'equip docent per unificar criteris tutorials i estrènyer els vincles amb la comunitat educativa de Formentera.</li>
+  </ul></div>
+  <div><h3><svg><use href="#i-check"/></svg>Resultats esperats</h3><ul>
+   <li>Un pla d'acció tutorial o un projecte de comunicació i relació amb les famílies, adaptat a la realitat del centre.</li>
+   <li>Productes útils per a tot el col·legi: protocols, guions d'actuació i pautes.</li>
+   <li>Una guia comuna del col·legi per a la relació amb les famílies, acordada per tot l'equip.</li>
+   <li>Un document elaborat amb les famílies per millorar les comunicacions escola-família.</li>
+  </ul></div>
+  <p class="src">Fonts: fitxa de l'activitat 365 (objectius i transferència) i proposta formativa del CEP de Formentera (què esperam al final).</p>
+ </div>
+ <div class="foot"><div class="l"><img src="../../../assets/logos/vm.png" alt=""><img src="../../../assets/logos/cep-formentera.png" alt=""></div><span>Acció tutorial. Vincles emocionals · Sessió 3 · 9/12/2026</span></div>
 </section>
 
 <section class="s">
@@ -135,7 +204,7 @@ body.present .s.on{display:flex}
   <div><time>16:55</time><svg class="ic"><use href="#i-users-group"/></svg><b>Acords de centre per a les reunions amb famílies</b><em>15'</em></div>
   <div><time>17:10</time><svg class="ic"><use href="#i-heart"/></svg><b>Tancament</b><em>5'</em></div>
  </div>
- <div class="foot"><div class="l"><img src="../../../assets/logos/vm.png" alt=""><img src="../../../assets/logos/cep-formentera.png" alt=""></div><span>Acció tutorial. Vincles emocionals · Sessió 2 · 9/12/2026</span></div>
+ <div class="foot"><div class="l"><img src="../../../assets/logos/vm.png" alt=""><img src="../../../assets/logos/cep-formentera.png" alt=""></div><span>Acció tutorial. Vincles emocionals · Sessió 3 · 9/12/2026</span></div>
 </section>
 
 <section class="s">
@@ -144,7 +213,7 @@ body.present .s.on{display:flex}
   <div class="card c"><svg class="ic"><use href="#i-user"/></svg><div class="big">Què ha canviat en la meva manera de comunicar des de novembre?</div></div>
   <div class="card o c"><svg class="ic"><use href="#i-users-group"/></svg><div class="big">Què he notat en la comunicació dins l'equip? Quins espais hem trobat per parlar?</div></div>
  </div>
- <div class="foot"><div class="l"><img src="../../../assets/logos/vm.png" alt=""><img src="../../../assets/logos/cep-formentera.png" alt=""></div><span>Acció tutorial. Vincles emocionals · Sessió 2 · 9/12/2026</span></div>
+ <div class="foot"><div class="l"><img src="../../../assets/logos/vm.png" alt=""><img src="../../../assets/logos/cep-formentera.png" alt=""></div><span>Acció tutorial. Vincles emocionals · Sessió 3 · 9/12/2026</span></div>
 </section>
 
 <section class="s">
@@ -170,7 +239,7 @@ body.present .s.on{display:flex}
    <p style="margin-top:8px">A mà: la xuleta de frases de Rosa i la fitxa d'observació.</p>
   </div>
  </div>
- <div class="foot"><div class="l"><img src="../../../assets/logos/vm.png" alt=""><img src="../../../assets/logos/cep-formentera.png" alt=""></div><span>Acció tutorial. Vincles emocionals · Sessió 2 · 9/12/2026</span></div>
+ <div class="foot"><div class="l"><img src="../../../assets/logos/vm.png" alt=""><img src="../../../assets/logos/cep-formentera.png" alt=""></div><span>Acció tutorial. Vincles emocionals · Sessió 3 · 9/12/2026</span></div>
 </section>
 
 <section class="s">
@@ -183,7 +252,7 @@ body.present .s.on{display:flex}
   <div class="card o"><svg class="ic"><use href="#i-pencil"/></svg><p>Quina frase ha funcionat? Quina es podria capgirar?</p></div>
   <div class="card o"><svg class="ic"><use href="#i-heart"/></svg><p>I tu, fent de família, com t'has sentit?</p></div>
  </div>
- <div class="foot"><div class="l"><img src="../../../assets/logos/vm.png" alt=""><img src="../../../assets/logos/cep-formentera.png" alt=""></div><span>Acció tutorial. Vincles emocionals · Sessió 2 · 9/12/2026</span></div>
+ <div class="foot"><div class="l"><img src="../../../assets/logos/vm.png" alt=""><img src="../../../assets/logos/cep-formentera.png" alt=""></div><span>Acció tutorial. Vincles emocionals · Sessió 3 · 9/12/2026</span></div>
 </section>
 
 <section class="s">
@@ -195,7 +264,7 @@ body.present .s.on{display:flex}
   <div class="card"><svg class="ic"><use href="#i-writing"/></svg><h3>Diari</h3><p>Després de cada entrevista: com m'he sentit, què m'ha faltat.</p></div>
   <div class="card"><svg class="ic"><use href="#i-target"/></svg><h3>El meu PAM</h3><p>Dos o tres canvis petits. Que els puguis fer dilluns.</p></div>
  </div>
- <div class="foot"><div class="l"><img src="../../../assets/logos/vm.png" alt=""><img src="../../../assets/logos/cep-formentera.png" alt=""></div><span>Acció tutorial. Vincles emocionals · Sessió 2 · 9/12/2026</span></div>
+ <div class="foot"><div class="l"><img src="../../../assets/logos/vm.png" alt=""><img src="../../../assets/logos/cep-formentera.png" alt=""></div><span>Acció tutorial. Vincles emocionals · Sessió 3 · 9/12/2026</span></div>
 </section>
 
 <section class="s">
@@ -206,7 +275,7 @@ body.present .s.on{display:flex}
   <div class="card c"><svg class="ic"><use href="#i-user-heart"/></svg><h3>l'entrevista individual</h3></div>
  </div>
  <p class="sub" style="margin:22px 0 0">Ho recollim avui i ho tancam a la sessió del 13 de gener.</p>
- <div class="foot"><div class="l"><img src="../../../assets/logos/vm.png" alt=""><img src="../../../assets/logos/cep-formentera.png" alt=""></div><span>Acció tutorial. Vincles emocionals · Sessió 2 · 9/12/2026</span></div>
+ <div class="foot"><div class="l"><img src="../../../assets/logos/vm.png" alt=""><img src="../../../assets/logos/cep-formentera.png" alt=""></div><span>Acció tutorial. Vincles emocionals · Sessió 3 · 9/12/2026</span></div>
 </section>
 
 <section class="s">
@@ -216,7 +285,7 @@ body.present .s.on{display:flex}
   <div class="card c"><svg class="ic"><use href="#i-writing"/></svg><div class="big">Escriure el diari després de cada entrevista</div></div>
   <div class="card o" style="justify-content:center"><div class="hand">Ronda d'una paraula</div><div class="qr"><figure><img src="../../quadern-tutor/qr-quadern-del-tutor.png" alt="QR del quadern">Quadern</figure><figure><img src="../../quadern-tutor/qr-formacio-365.png" alt="QR de la formació 365">Formació 365</figure></div></div>
  </div>
- <div class="foot"><div class="l"><img src="../../../assets/logos/vm.png" alt=""><img src="../../../assets/logos/cep-formentera.png" alt=""></div><span>Acció tutorial. Vincles emocionals · Sessió 2 · 9/12/2026</span></div>
+ <div class="foot"><div class="l"><img src="../../../assets/logos/vm.png" alt=""><img src="../../../assets/logos/cep-formentera.png" alt=""></div><span>Acció tutorial. Vincles emocionals · Sessió 3 · 9/12/2026</span></div>
 </section>
 
 </div>
