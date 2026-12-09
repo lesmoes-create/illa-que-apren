@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quadern del tutor</title>
+<meta name="claude:search" content="Quadern del tutor per omplir en línia o com a app al mòbil: brúixola de la conversa amb famílies, llibre màgic de l'alumnat, frases clau, diari després de cada entrevista, pla d'acció i millora i acords de centre. Les dades es desen al dispositiu, amb còpia descarregable.">
+<meta name="theme-color" content="#003570"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><meta name="description" content="Quadern del tutor de la formació en centre Acció tutorial. Vincles emocionals (CCEIP Verge Miracolosa, CEP de Formentera). Les dades es desen només al dispositiu."><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Quadern tutor"><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500" rel="stylesheet">
+<style>body{margin:0;background:#fff;padding:12px max(12px,env(safe-area-inset-left))}</style></head><body>
+<div id="qt">
+<style>
+#qt{--b:#004B99;--bd:#003570;--y:#FECD00;--o:#B79D1E;--od:#8F7A14;--sb:#E8EEF6;--so:#F3EEDB;--h:#E0566B;--ink:#14203a;--mut:#4f5b78;--ln:#c4d0e4;color:var(--ink);font:18px/1.5 Barlow,system-ui,sans-serif;max-width:980px;margin:0 auto;background:#fff}
+#qt *{box-sizing:border-box;min-width:0}
+#qt h1,#qt h2,#qt h3{font-family:'Barlow Condensed','Arial Narrow',sans-serif;color:var(--bd);margin:0;line-height:1.05;box-shadow:none!important;border:0;padding:0;letter-spacing:0}
+#qt h2{font-size:34px;font-weight:700;margin-bottom:4px}
+#qt h3{font-size:22px;font-weight:600}
+#qt p{margin:.3em 0}
+#qt .qt-ic{width:26px;height:26px;flex:none;color:var(--b)}
+#qt .qt-o{color:var(--od)}#qt .qt-h{color:var(--h)}
+#qt .qt-top{background:var(--bd);color:#fff;border-radius:18px;overflow:hidden}
+#qt .qt-logos{background:#fff;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 20px;flex-wrap:wrap}
+#qt .qt-logos img{height:46px;width:auto}
+#qt .qt-hero{display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:20px;align-items:center;padding:22px 24px}
+#qt .qt-hero h1{color:#fff;font-size:clamp(40px,6vw,56px);font-weight:700}
+#qt .qt-hero p{color:#E8EEF6}
+#qt .qt-hero svg.compass{width:180px;height:180px}
+#qt .qt-who{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+#qt .qt-who input{background:transparent;color:#fff;border:0;border-bottom:2px solid #9fb6e6;font:18px Barlow,sans-serif;padding:6px 2px;flex:1 1 12em}
+#qt .qt-who input::placeholder{color:#b9c9e8}
+#qt .qt-tabs{display:flex;gap:8px;overflow-x:auto;padding:14px 2px;position:sticky;top:0;background:#fff;z-index:3}
+#qt .qt-tabs button{flex:none;display:flex;gap:6px;align-items:center;border:0;border-radius:999px;background:var(--sb);color:var(--bd);font:600 17px Barlow,sans-serif;padding:10px 16px;min-height:44px;cursor:pointer}
+#qt .qt-tabs button[aria-selected=true]{background:var(--b);color:#fff}
+#qt .qt-tabs button[aria-selected=true] .qt-ic{color:#fff}
+#qt .qt-tabs .qt-ic{width:20px;height:20px}
+#qt .qt-pane{display:none;padding:8px 2px 28px}
+#qt .qt-pane.on{display:block}
+#qt .qt-sub{color:var(--mut);margin-bottom:14px}
+#qt .qt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+#qt .qt-card{background:var(--sb);border-radius:14px;padding:16px 18px}
+#qt .qt-card.o{background:var(--so)}
+#qt .qt-card.w{background:#fff;border:1.5px solid var(--ln)}
+#qt .qt-chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+#qt .qt-chip{background:#fff;color:var(--bd);border-radius:999px;padding:4px 12px;font-weight:600;font-size:16px}
+#qt .qt-idea{display:flex;gap:10px;align-items:center;margin-top:10px}
+#qt .qt-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:16px}
+#qt .qt-step{background:var(--sb);border-radius:14px;padding:14px;display:flex;gap:12px;align-items:center}
+#qt .qt-step .qt-ib{width:48px;height:48px;border-radius:50%;background:var(--b);display:grid;place-items:center;flex:none}
+#qt .qt-step .qt-ib .qt-ic{color:#fff}
+#qt .qt-hand{font-family:Caveat,cursive;font-size:24px;color:var(--bd);line-height:1.2;margin:4px 0}
+#qt label.qt-l{display:flex;gap:8px;align-items:center;font-weight:600;font-size:16px;color:var(--bd);margin:12px 0 4px}
+#qt label.qt-l .qt-ic{width:22px;height:22px}
+#qt textarea,#qt input.qt-in{width:100%;font:18px/1.45 Barlow,sans-serif;color:var(--ink);background:#fff;border:1.5px solid var(--ln);border-radius:10px;padding:10px 12px;resize:vertical}
+#qt textarea{min-height:76px}
+#qt textarea:focus,#qt input:focus,#qt button:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+#qt .qt-row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#qt .qt-del{border:0;background:transparent;color:var(--mut);font:15px Barlow,sans-serif;cursor:pointer;min-height:44px;padding:0 6px;display:flex;align-items:center;gap:4px}
+#qt .qt-del.sure{color:#b3261e;font-weight:600}
+#qt .qt-add{margin-top:16px;border:0;border-radius:999px;background:var(--y);color:var(--bd);font:700 18px Barlow,sans-serif;padding:12px 22px;min-height:48px;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+#qt .qt-sec{border:0;border-radius:999px;background:var(--sb);color:var(--bd);font:600 17px Barlow,sans-serif;padding:12px 20px;min-height:48px;cursor:pointer;display:inline-flex;gap:8px;align-items:center;text-decoration:none}
+#qt .qt-faces{display:flex;gap:6px;flex-wrap:wrap}
+#qt .qt-faces button,#qt .qt-words button{border:2px solid var(--ln);background:#fff;border-radius:999px;cursor:pointer;min-height:44px;min-width:44px;display:grid;place-items:center;color:var(--b)}
+#qt .qt-faces button[aria-pressed=true]{background:var(--b);border-color:var(--b)}
+#qt .qt-faces button[aria-pressed=true] .qt-ic{color:#fff}
+#qt .qt-words{display:flex;gap:6px;flex-wrap:wrap}
+#qt .qt-words button{font:600 16px Barlow,sans-serif;padding:0 14px;color:var(--bd)}
+#qt .qt-words button[aria-pressed=true]{background:var(--b);color:#fff;border-color:var(--b)}
+#qt .qt-pair{display:grid;grid-template-columns:minmax(0,1fr) 30px minmax(0,1.3fr) auto;gap:8px;align-items:center;margin-top:10px}
+#qt .qt-ex{background:var(--sb);border-radius:10px;padding:10px 12px;font-size:16px}
+#qt .qt-ex.x{text-decoration:line-through;text-decoration-color:var(--h);color:var(--mut)}
+#qt .qt-ex.ok{background:var(--so)}
+#qt .qt-revs{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px}
+#qt .qt-revs label{display:flex;gap:6px;align-items:center;min-height:44px;font-weight:600;color:var(--bd)}
+#qt .qt-revs input{width:22px;height:22px;accent-color:var(--b)}
+#qt .qt-note{display:flex;gap:10px;align-items:flex-start;background:var(--so);border-radius:12px;padding:12px 14px;font-size:16px;margin-top:14px}
+#qt .qt-saved{font-size:14px;color:var(--mut);min-height:20px}
+#qt .qt-acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+#qt .qt-src{font-size:14px;color:var(--mut)}
+#qt .qt-src a{color:var(--b)}
+@media(max-width:640px){#qt .qt-hero{grid-template-columns:1fr}#qt .qt-hero svg.compass{width:140px;height:140px;justify-self:center;order:-1}#qt .qt-pair{grid-template-columns:1fr auto}#qt .qt-pair .qt-arrow{display:none}#qt .qt-logos img{height:36px}}
+@media print{#qt .qt-tabs,#qt .qt-add,#qt .qt-del,#qt .qt-acts,#qt .qt-sec{display:none}#qt .qt-pane{display:block!important;break-before:page}}
+</style>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none"><symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572" /></symbol><symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873z" /></symbol><symbol id="i-sparkles" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2zm0 -12a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2zm-7 12a6 6 0 0 1 6 -6a6 6 0 0 1 -6 -6a6 6 0 0 1 -6 6a6 6 0 0 1 6 6z" /></symbol><symbol id="i-plant-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a10 10 0 1 0 20 0" />
+  <path d="M12 19a10 10 0 0 1 10 -10" />
+  <path d="M2 9a10 10 0 0 1 10 10" />
+  <path d="M12 4a9.7 9.7 0 0 1 2.99 7.5" />
+  <path d="M9.01 11.5a9.7 9.7 0 0 1 2.99 -7.5" /></symbol><symbol id="i-message-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9h8" />
+  <path d="M8 13h3.5" />
+  <path d="M10.48 19.512l-2.48 1.488v-3h-2a3 3 0 0 1 -3 -3v-8a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v4" />
+  <path d="M18 22l3.35 -3.284a2.143 2.143 0 0 0 .005 -3.071a2.242 2.242 0 0 0 -3.129 -.006l-.224 .22l-.223 -.22a2.242 2.242 0 0 0 -3.128 -.006a2.143 2.143 0 0 0 -.006 3.071l3.355 3.296z" /></symbol><symbol id="i-wind" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h8.5a2.5 2.5 0 1 0 -2.34 -3.24" />
+  <path d="M3 12h15.5a2.5 2.5 0 1 1 -2.34 3.24" />
+  <path d="M4 16h5.5a2.5 2.5 0 1 1 -2.34 3.24" /></symbol><symbol id="i-ear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10a7 7 0 1 1 13 3.6a10 10 0 0 1 -2 2a8 8 0 0 0 -2 3a4.5 4.5 0 0 1 -6.8 1.4" />
+  <path d="M10 10a3 3 0 1 1 5 2.2" /></symbol><symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
+  <path d="M12 12m-5 0a5 5 0 1 0 10 0a5 5 0 1 0 -10 0" />
+  <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /></symbol><symbol id="i-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16l2 -6l6 -2l-2 6l-6 2" />
+  <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+  <path d="M12 3l0 2" />
+  <path d="M12 19l0 2" />
+  <path d="M3 12l2 0" />
+  <path d="M19 12l2 0" /></symbol><symbol id="i-mood-sad" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+  <path d="M9 10l.01 0" />
+  <path d="M15 10l.01 0" />
+  <path d="M9.5 15.25a3.5 3.5 0 0 1 5 0" /></symbol><symbol id="i-mood-empty" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+  <path d="M9 10l.01 0" />
+  <path d="M15 10l.01 0" />
+  <path d="M9 15l6 0" /></symbol><symbol id="i-mood-neutral" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+  <path d="M9 10l.01 0" />
+  <path d="M15 10l.01 0" /></symbol><symbol id="i-mood-smile" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+  <path d="M9 10l.01 0" />
+  <path d="M15 10l.01 0" />
+  <path d="M9.5 15a3.5 3.5 0 0 0 5 0" /></symbol><symbol id="i-mood-happy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+  <path d="M9 9l.01 0" />
+  <path d="M15 9l.01 0" />
+  <path d="M8 13a4 4 0 1 0 8 0h-8" /></symbol><symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" />
+  <path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
+  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+  <path d="M21 21v-2a4 4 0 0 0 -3 -3.85" /></symbol><symbol id="i-school" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9l-10 -4l-10 4l10 4l10 -4v6" />
+  <path d="M6 10.6v5.4a6 3 0 0 0 12 0v-5.4" /></symbol><symbol id="i-user-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0" />
+  <path d="M6 21v-2a4 4 0 0 1 4 -4h.5" />
+  <path d="M18 22l3.35 -3.284a2.143 2.143 0 0 0 .005 -3.071a2.242 2.242 0 0 0 -3.129 -.006l-.224 .22l-.223 -.22a2.242 2.242 0 0 0 -3.128 -.006a2.143 2.143 0 0 0 -.006 3.071l3.355 3.296z" /></symbol><symbol id="i-writing" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 17v-12c0 -1.121 -.879 -2 -2 -2s-2 .879 -2 2v12l2 2l2 -2z" />
+  <path d="M16 7h4" />
+  <path d="M18 19h-13a2 2 0 1 1 0 -4h4a2 2 0 1 0 0 -4h-3" /></symbol><symbol id="i-bulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7" />
+  <path d="M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3" />
+  <path d="M9.7 17l4.6 0" /></symbol><symbol id="i-shield-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a12 12 0 0 1 -8.5 -15a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12.01 12.01 0 0 1 .378 5" />
+  <path d="M18 22l3.35 -3.284a2.143 2.143 0 0 0 .005 -3.071a2.242 2.242 0 0 0 -3.129 -.006l-.224 .22l-.223 -.22a2.242 2.242 0 0 0 -3.128 -.006a2.143 2.143 0 0 0 -.006 3.071l3.355 3.296z" /></symbol><symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6z" />
+  <path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0" />
+  <path d="M8 11v-4a4 4 0 1 1 8 0v4" /></symbol><symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2" />
+  <path d="M7 11l5 5l5 -5" />
+  <path d="M12 4l0 12" /></symbol><symbol id="i-printer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17h2a2 2 0 0 0 2 -2v-4a2 2 0 0 0 -2 -2h-14a2 2 0 0 0 -2 2v4a2 2 0 0 0 2 2h2" />
+  <path d="M17 9v-4a2 2 0 0 0 -2 -2h-6a2 2 0 0 0 -2 2v4" />
+  <path d="M7 13m0 2a2 2 0 0 1 2 -2h6a2 2 0 0 1 2 2v4a2 2 0 0 1 -2 2h-6a2 2 0 0 1 -2 -2z" /></symbol><symbol id="i-device-mobile" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2v-14z" />
+  <path d="M11 4h2" />
+  <path d="M12 17v.01" /></symbol><symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l14 0" />
+  <path d="M13 18l6 -6" />
+  <path d="M13 6l6 6" /></symbol><symbol id="i-calendar-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11.5 21h-5.5a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v6" />
+  <path d="M16 3v4" />
+  <path d="M8 3v4" />
+  <path d="M4 11h16" />
+  <path d="M15 19l2 2l4 -4" /></symbol><symbol id="i-home-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12l-9 -9l-9 9h2v7a2 2 0 0 0 2 2h6" />
+  <path d="M9 21v-6a2 2 0 0 1 2 -2h2c.39 0 .754 .112 1.061 .304" />
+  <path d="M19 21.5l2.518 -2.58a1.74 1.74 0 0 0 0 -2.413a1.627 1.627 0 0 0 -2.346 0l-.168 .172l-.168 -.172a1.627 1.627 0 0 0 -2.346 0a1.74 1.74 0 0 0 0 2.412l2.51 2.59z" /></symbol><symbol id="i-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2" />
+  <path d="M7 9l5 -5l5 5" />
+  <path d="M12 4l0 12" /></symbol><symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l16 0" />
+  <path d="M10 11l0 6" />
+  <path d="M14 11l0 6" />
+  <path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12" />
+  <path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3" /></symbol><symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5l0 14" />
+  <path d="M5 12l14 0" /></symbol><symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+  <path d="M21 12c-2.4 4 -5.4 6 -9 6c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6" /></symbol></svg>
+<div class="qt-top">
+ <div class="qt-logos"><img src="logo-virgen-milagrosa.png" alt="Col·legi Virgen Milagrosa"><img src="logo-cep-formentera.png" alt="Centre de Professorat de Formentera"></div>
+ <div class="qt-hero"><div><h1>Quadern del tutor</h1><p>Acció tutorial. Vincles emocionals · CCEIP Verge Miracolosa · Curs 2026-27</p>
+  <div class="qt-who"><input data-k="nom" aria-label="Tutor o tutora" placeholder="Tutor o tutora"><input data-k="grup" aria-label="Grup" placeholder="Grup"></div></div>
+  <svg viewBox="0 0 400 400" class="compass" role="img" aria-label="Brúixola de la conversa: presència, calma, escolta, empatia, autenticitat i assertivitat, amb un cor al centre"><circle cx="200" cy="200" r="190" fill="#003570"/><circle cx="200" cy="200" r="170" fill="none" stroke="#B79D1E" stroke-width="2"/><circle cx="200" cy="200" r="118" fill="#004B99"/><line x1="200.0" y1="52.0" x2="200.0" y2="30.0" stroke="#B79D1E" stroke-width="3"/><line x1="227.4" y1="44.4" x2="229.5" y2="32.6" stroke="#B79D1E" stroke-width="1"/><line x1="254.0" y1="51.5" x2="258.1" y2="40.3" stroke="#B79D1E" stroke-width="1"/><line x1="279.0" y1="63.2" x2="285.0" y2="52.8" stroke="#B79D1E" stroke-width="1"/><line x1="301.6" y1="79.0" x2="309.3" y2="69.8" stroke="#B79D1E" stroke-width="1"/><line x1="321.0" y1="98.4" x2="330.2" y2="90.7" stroke="#B79D1E" stroke-width="1"/><line x1="328.2" y1="126.0" x2="347.2" y2="115.0" stroke="#B79D1E" stroke-width="3"/><line x1="348.5" y1="146.0" x2="359.7" y2="141.9" stroke="#B79D1E" stroke-width="1"/><line x1="355.6" y1="172.6" x2="367.4" y2="170.5" stroke="#B79D1E" stroke-width="1"/><line x1="358.0" y1="200.0" x2="370.0" y2="200.0" stroke="#B79D1E" stroke-width="1"/><line x1="355.6" y1="227.4" x2="367.4" y2="229.5" stroke="#B79D1E" stroke-width="1"/><line x1="348.5" y1="254.0" x2="359.7" y2="258.1" stroke="#B79D1E" stroke-width="1"/><line x1="328.2" y1="274.0" x2="347.2" y2="285.0" stroke="#B79D1E" stroke-width="3"/><line x1="321.0" y1="301.6" x2="330.2" y2="309.3" stroke="#B79D1E" stroke-width="1"/><line x1="301.6" y1="321.0" x2="309.3" y2="330.2" stroke="#B79D1E" stroke-width="1"/><line x1="279.0" y1="336.8" x2="285.0" y2="347.2" stroke="#B79D1E" stroke-width="1"/><line x1="254.0" y1="348.5" x2="258.1" y2="359.7" stroke="#B79D1E" stroke-width="1"/><line x1="227.4" y1="355.6" x2="229.5" y2="367.4" stroke="#B79D1E" stroke-width="1"/><line x1="200.0" y1="348.0" x2="200.0" y2="370.0" stroke="#B79D1E" stroke-width="3"/><line x1="172.6" y1="355.6" x2="170.5" y2="367.4" stroke="#B79D1E" stroke-width="1"/><line x1="146.0" y1="348.5" x2="141.9" y2="359.7" stroke="#B79D1E" stroke-width="1"/><line x1="121.0" y1="336.8" x2="115.0" y2="347.2" stroke="#B79D1E" stroke-width="1"/><line x1="98.4" y1="321.0" x2="90.7" y2="330.2" stroke="#B79D1E" stroke-width="1"/><line x1="79.0" y1="301.6" x2="69.8" y2="309.3" stroke="#B79D1E" stroke-width="1"/><line x1="71.8" y1="274.0" x2="52.8" y2="285.0" stroke="#B79D1E" stroke-width="3"/><line x1="51.5" y1="254.0" x2="40.3" y2="258.1" stroke="#B79D1E" stroke-width="1"/><line x1="44.4" y1="227.4" x2="32.6" y2="229.5" stroke="#B79D1E" stroke-width="1"/><line x1="42.0" y1="200.0" x2="30.0" y2="200.0" stroke="#B79D1E" stroke-width="1"/><line x1="44.4" y1="172.6" x2="32.6" y2="170.5" stroke="#B79D1E" stroke-width="1"/><line x1="51.5" y1="146.0" x2="40.3" y2="141.9" stroke="#B79D1E" stroke-width="1"/><line x1="71.8" y1="126.0" x2="52.8" y2="115.0" stroke="#B79D1E" stroke-width="3"/><line x1="79.0" y1="98.4" x2="69.8" y2="90.7" stroke="#B79D1E" stroke-width="1"/><line x1="98.4" y1="79.0" x2="90.7" y2="69.8" stroke="#B79D1E" stroke-width="1"/><line x1="121.0" y1="63.2" x2="115.0" y2="52.8" stroke="#B79D1E" stroke-width="1"/><line x1="146.0" y1="51.5" x2="141.9" y2="40.3" stroke="#B79D1E" stroke-width="1"/><line x1="172.6" y1="44.4" x2="170.5" y2="32.6" stroke="#B79D1E" stroke-width="1"/><g font-family="'Barlow Condensed',Arial Narrow,sans-serif" font-size="21" font-weight="600" fill="#fff" text-anchor="middle"><text x="200.0" y="65.0" paint-order="stroke" stroke="#003570" stroke-width="5">Presència</text><text x="323.0" y="136.0" paint-order="stroke" stroke="#003570" stroke-width="5">Calma</text><text x="323.0" y="278.0" paint-order="stroke" stroke="#003570" stroke-width="5">Escolta</text><text x="200.0" y="349.0" paint-order="stroke" stroke="#003570" stroke-width="5">Empatia</text><text x="77.0" y="278.0" paint-order="stroke" stroke="#003570" stroke-width="5">Autenticitat</text><text x="77.0" y="136.0" paint-order="stroke" stroke="#003570" stroke-width="5">Assertivitat</text></g><polygon points="200,90 215,200 200,310 185,200" fill="#E8EEF6"/><polygon points="200,90 215,200 185,200" fill="#fff"/><path d="M200 228c-23-17-38-29-38-45 0-11 8-20 19-20 8 0 15 5 19 12 4-7 11-12 19-12 11 0 19 9 19 20 0 16-15 28-38 45z" fill="#E0566B" stroke="#fff" stroke-width="3"/></svg></div>
+</div>
+<div class="qt-tabs" role="tablist">
+ <button role="tab" data-t="inici"><svg class="qt-ic"><use href="#i-compass"/></svg>Brúixola</button>
+ <button role="tab" data-t="llibre"><svg class="qt-ic"><use href="#i-heart"/></svg>Llibre màgic</button>
+ <button role="tab" data-t="frases"><svg class="qt-ic"><use href="#i-message-heart"/></svg>Frases</button>
+ <button role="tab" data-t="diari"><svg class="qt-ic"><use href="#i-writing"/></svg>Diari</button>
+ <button role="tab" data-t="pam"><svg class="qt-ic"><use href="#i-target"/></svg>El meu PAM</button>
+ <button role="tab" data-t="acords"><svg class="qt-ic"><use href="#i-users"/></svg>Acords</button>
+ <button role="tab" data-t="dades"><svg class="qt-ic"><use href="#i-lock"/></svg>Les meves dades</button>
+</div>
+<div class="qt-saved" id="qt-saved" aria-live="polite"></div>
+
+<section class="qt-pane" data-p="inici">
+ <h2>D'on partim</h2>
+ <div class="qt-grid">
+  <div class="qt-card"><h3>El nostre centre</h3>
+   <div class="qt-chips"><span class="qt-chip">Responsabilitat</span><span class="qt-chip">Creativitat</span><span class="qt-chip">Convivència</span><span class="qt-chip">Justícia</span><span class="qt-chip">Solidaritat</span><span class="qt-chip">Educació en la fe</span></div>
+   <div class="qt-idea"><svg class="qt-ic"><use href="#i-home-heart"/></svg>Alegria i esperit de família</div>
+   <div class="qt-idea"><svg class="qt-ic"><use href="#i-users"/></svg>Les famílies, corresponsables del projecte educatiu</div></div>
+  <div class="qt-card o"><h3>La mirada de Rosa Miralles</h3>
+   <div class="qt-idea"><svg class="qt-ic qt-o"><use href="#i-shield-heart"/></svg>Cada frase, veritable, necessària i curosa</div>
+   <div class="qt-idea"><svg class="qt-ic qt-o"><use href="#i-eye"/></svg>Fets, no etiquetes</div>
+   <div class="qt-idea"><svg class="qt-ic qt-o"><use href="#i-users"/></svg>Del «tu» que acusa al «nosaltres»</div>
+   <div class="qt-idea"><svg class="qt-ic qt-o"><use href="#i-compass"/></svg>Decidim des d'on entram a la conversa</div></div>
+ </div>
+ <label class="qt-l" for="qt-valor"><svg class="qt-ic qt-h"><use href="#i-heart"/></svg>El valor que vull que es noti a les meves tutories</label>
+ <textarea id="qt-valor" data-k="valor"></textarea>
+ <h2 style="margin-top:26px">Abans d'entrar</h2>
+ <div class="qt-steps">
+  <div class="qt-step"><span class="qt-ib"><svg class="qt-ic"><use href="#i-wind"/></svg></span><div><h3>Regula't</h3>Respira. Baixa el ritme.</div></div>
+  <div class="qt-step"><span class="qt-ib"><svg class="qt-ic"><use href="#i-ear"/></svg></span><div><h3>Connecta</h3>Escolta. Pregunta. Valida.</div></div>
+  <div class="qt-step"><span class="qt-ib"><svg class="qt-ic"><use href="#i-message-heart"/></svg></span><div><h3>Expressa't</h3>Què observ? Què necessitam?</div></div>
+  <div class="qt-step"><span class="qt-ib"><svg class="qt-ic"><use href="#i-target"/></svg></span><div><h3>Acorda</h3>Què ens comprometem a fer?</div></div>
+ </div>
+ <div class="qt-card o" style="margin-top:14px"><h3>Si es complica</h3>
+  <div class="qt-hand">«Veig que això us preocupa molt.»</div><div class="qt-hand">«Jo també vull ajudar-lo.»</div><div class="qt-hand">«Necessit que parlem sense cridar.»</div><div class="qt-hand">«Ho continuarem quan ens puguem escoltar.»</div></div>
+</section>
+
+<section class="qt-pane" data-p="llibre"><h2>Llibre màgic</h2><p class="qt-sub">El que fa especial cada infant. Cada entrevista comença aquí. Escriu inicials.</p><div class="qt-grid" id="qt-kids"></div><button class="qt-add" data-add="kids"><svg class="qt-ic"><use href="#i-plus"/></svg>Afegeix un infant</button></section>
+
+<section class="qt-pane" data-p="frases"><h2>Frases clau</h2><p class="qt-sub">La frase que em surt, capgirada.</p>
+ <div class="qt-pair"><div class="qt-ex x">El vostre fill no s'esforça gens.</div><svg class="qt-ic qt-arrow"><use href="#i-arrow-right"/></svg><div class="qt-ex ok">He observat que li costa començar les tasques. Crec que pot avançar molt més. Com ho viviu a casa?</div><span></span></div>
+ <div id="qt-frases"></div><button class="qt-add" data-add="frases"><svg class="qt-ic"><use href="#i-plus"/></svg>Afegeix una frase</button>
+ <p class="qt-src">Exemple adaptat de «Transformem frases per a una comunicació que cuida la relació», Rosa Miralles.</p></section>
+
+<section class="qt-pane" data-p="diari"><h2>Després de l'entrevista</h2><p class="qt-sub">Cinc minuts, amb la conversa encara calenta. Això alimenta el teu PAM.</p><button class="qt-add" data-add="diari" style="margin:0 0 14px"><svg class="qt-ic"><use href="#i-plus"/></svg>Nova entrevista</button><div class="qt-grid" id="qt-diari"></div></section>
+
+<section class="qt-pane" data-p="pam"><h2>El meu PAM</h2><p class="qt-sub">Dos o tres canvis petits. Que els puguis fer dilluns. Idees: més presència quan escolt, baixar revolucions, posar límits.</p><div class="qt-grid" id="qt-pam"></div></section>
+
+<section class="qt-pane" data-p="acords"><h2>Acords de centre</h2><p class="qt-sub">El que té sempre cada reunió amb famílies. Es tanca en claustre el 13 de gener.</p>
+ <div class="qt-grid"><div class="qt-card"><label class="qt-l" for="qt-a1"><svg class="qt-ic"><use href="#i-users"/></svg>Reunió d'inici de curs</label><textarea id="qt-a1" data-k="ac.inici"></textarea></div>
+ <div class="qt-card"><label class="qt-l" for="qt-a2"><svg class="qt-ic"><use href="#i-school"/></svg>Reunió de cicle o curs</label><textarea id="qt-a2" data-k="ac.cicle"></textarea></div>
+ <div class="qt-card"><label class="qt-l" for="qt-a3"><svg class="qt-ic"><use href="#i-user-heart"/></svg>Entrevista individual</label><textarea id="qt-a3" data-k="ac.indiv"></textarea></div></div></section>
+
+<section class="qt-pane" data-p="dades"><h2>Les meves dades</h2>
+ <div class="qt-note"><svg class="qt-ic"><use href="#i-lock"/></svg><span>El que escrius es queda només en aquest dispositiu i aquest navegador. No s'envia enlloc. Per això: escriu inicials, no noms complets, i fes una còpia de tant en tant.</span></div>
+ <div class="qt-acts"><button class="qt-sec" id="qt-exp"><svg class="qt-ic"><use href="#i-download"/></svg>Descarrega una còpia</button>
+ <label class="qt-sec" for="qt-imp" style="cursor:pointer"><svg class="qt-ic"><use href="#i-upload"/></svg>Recupera una còpia</label><input type="file" id="qt-imp" accept=".json,application/json" hidden>
+ <button class="qt-sec" id="qt-prt"><svg class="qt-ic"><use href="#i-printer"/></svg>Imprimeix el que he escrit</button>
+ <button class="qt-del" id="qt-wipe"><svg class="qt-ic"><use href="#i-trash"/></svg>Esborra-ho tot</button></div>
+ <div class="qt-note" style="background:var(--sb)"><svg class="qt-ic"><use href="#i-device-mobile"/></svg><span>Per tenir-lo com una app al mòbil: a l'iPhone, Compartir i «Afegeix a la pantalla d'inici». A Android, menú i «Instal·la l'aplicació» o «Afegeix a la pantalla d'inici».</span></div>
+ <div class="qt-acts"><a class="qt-sec" href="quadern-del-tutor-A4.pdf"><svg class="qt-ic"><use href="#i-printer"/></svg>Quadern en blanc A4 (PDF)</a><a class="qt-sec" href="quadern-del-tutor-A5.pdf"><svg class="qt-ic"><use href="#i-printer"/></svg>Quadern en blanc A5 (PDF)</a></div><p class="qt-src" style="margin-top:16px">Fonts: <a href="https://virgenmilagrosa.org/identidad-2/">virgenmilagrosa.org</a> i Projecte Educatiu de Centre, pàg. 16 · Rosa Miralles, «Transformem frases…» i díptic «La meva brúixola», material de la formació · <a href="https://rosamiralles.com/sobre-mi/">rosamiralles.com</a> · CEP de Formentera, acta de la sessió del 9/12/2026.</p>
+ <div class="qt-logos" style="padding:12px 0"><img src="logo-sfpp.jpg" alt="Servei de Formació Permanent del Professorat"></div>
+</section>
+<script>
+(function(){
+var K='cepqt-v1',root=document.getElementById('qt'),st;
+var S=null;try{S=window.localStorage}catch(e){}
+function load(){var d=null;if(S){try{d=JSON.parse(S.getItem(K))}catch(e){}}
+ if(!d||typeof d!=='object'){d={}}
+ if(!d.kids){d.kids=[{},{},{}]}if(!d.frases){d.frases=[{},{}]}if(!d.diari){d.diari=[{}]}if(!d.pam){d.pam=[{},{},{}]}if(!d.ac){d.ac={}}
+ return d}
+st=load();
+var tmr;
+function save(){if(S){try{S.setItem(K,JSON.stringify(st));var m=document.getElementById('qt-saved');m.textContent='Desat en aquest dispositiu';clearTimeout(tmr);tmr=setTimeout(function(){m.textContent=''},1500)}catch(e){}}}
+function get(p){var a=p.split('.'),o=st;for(var i=0;i<a.length;i++){if(o==null){return ''}o=o[a[i]]}return o==null?'':o}
+function set(p,v){var a=p.split('.'),o=st;for(var i=0;i<a.length-1;i++){if(o[a[i]]==null){o[a[i]]={}}o=o[a[i]]}o[a[a.length-1]]=v;save()}
+function ic(n,c){return '<svg class="qt-ic '+(c||'')+'"><use href="#i-'+n+'"/></svg>'}
+function ta(k,lab,icon,cls,one){var id='qt-'+k.replace(/\./g,'-');return '<label class="qt-l" for="'+id+'">'+ic(icon,cls)+lab+'</label>'+(one?'<input class="qt-in" id="'+id+'" data-k="'+k+'">':'<textarea id="'+id+'" data-k="'+k+'"></textarea>')}
+function del(list,i){return '<button class="qt-del" data-del="'+list+'" data-i="'+i+'">'+ic('trash')+'Esborra</button>'}
+var FACES=['mood-sad','mood-empty','mood-neutral','mood-smile','mood-happy'],FL=['Molt malament','Malament','Regular','Bé','Molt bé'];
+var WORDS=['Presència','Calma','Escolta','Empatia','Autenticitat','Assertivitat'];
+function render(){
+ document.getElementById('qt-kids').innerHTML=st.kids.map(function(x,i){return '<div class="qt-card w"><div class="qt-row"><h3>'+ic('heart','qt-h')+' Infant '+(i+1)+'</h3>'+del('kids',i)+'</div>'+ta('kids.'+i+'.nom','Inicials','user-heart','',1)+ta('kids.'+i+'.esp',"Què té d'especial",'star','qt-o')+ta('kids.'+i+'.sor',"Què m'ha sorprès",'sparkles','qt-o')+ta('kids.'+i+'.pot','Quin potencial li veig','plant-2','qt-o')+ta('kids.'+i+'.obre',"Començaré l'entrevista dient…",'message-heart','',1)+'</div>'}).join('');
+ document.getElementById('qt-frases').innerHTML=st.frases.map(function(x,i){return '<div class="qt-pair"><textarea aria-label="Frase que em surt" placeholder="La frase que em surt" data-k="frases.'+i+'.a"></textarea>'+ic('arrow-right','qt-arrow')+'<textarea aria-label="Frase capgirada" placeholder="Com la capgir" data-k="frases.'+i+'.b"></textarea>'+del('frases',i)+'</div>'}).join('');
+ document.getElementById('qt-diari').innerHTML=st.diari.map(function(x,i){var f=x.cara,w=x.par||[];return '<div class="qt-card w"><div class="qt-row"><h3>Entrevista '+(st.diari.length-i)+'</h3>'+del('diari',i)+'</div>'+ta('diari.'+i+'.qui','Data i família (inicials)','calendar-check','',1)+'<label class="qt-l">'+ic('heart','qt-h')+"Com m'he sentit</label><div class=\"qt-faces\">"+FACES.map(function(n,j){return '<button type="button" aria-label="'+FL[j]+'" aria-pressed="'+(f===j)+'" data-face="'+i+'" data-j="'+j+'">'+ic(n)+'</button>'}).join('')+'</div>'+ta('diari.'+i+'.falta',"Què m'ha faltat",'bulb','qt-o')+ta('diari.'+i+'.limit',"On m'ha costat posar límits o dir el que pens",'shield-heart','qt-h')+ta('diari.'+i+'.dif','Què faré diferent','arrow-right')+'<label class="qt-l">'+ic('compass')+"La paraula que he d'entrenar</label><div class=\"qt-words\">"+WORDS.map(function(n){return '<button type="button" aria-pressed="'+(w.indexOf(n)>-1)+'" data-word="'+i+'" data-w="'+n+'">'+n+'</button>'}).join('')+'</div></div>'}).join('');
+ document.getElementById('qt-pam').innerHTML=st.pam.map(function(x,i){var r=x.rev||{};return '<div class="qt-card o"><h3>Canvi '+(i+1)+'</h3>'+ta('pam.'+i+'.que','Què canviaré','target','',1)+ta('pam.'+i+'.com','Com ho notaré, jo i les famílies','eye')+'<div class="qt-revs">'+['13/01','10/02','10/03'].map(function(d,j){return '<label><input type="checkbox" data-rev="'+i+'" data-d="'+j+'"'+(r[j]?' checked':'')+'>Revisat '+d+'</label>'}).join('')+'</div></div>'}).join('');
+ fill()}
+function fill(){var els=root.querySelectorAll('[data-k]');for(var i=0;i<els.length;i++){els[i].value=get(els[i].getAttribute('data-k'))}}
+root.addEventListener('input',function(e){var k=e.target.getAttribute('data-k');if(k){set(k,e.target.value)}});
+root.addEventListener('change',function(e){var t=e.target;if(t.hasAttribute('data-rev')){var p=st.pam[+t.getAttribute('data-rev')];if(!p.rev){p.rev={}}p.rev[t.getAttribute('data-d')]=t.checked;save()}});
+root.addEventListener('click',function(e){var b=e.target.closest('button');if(!b){return}
+ if(b.hasAttribute('data-t')){show(b.getAttribute('data-t'));return}
+ if(b.hasAttribute('data-add')){var l=b.getAttribute('data-add');if(l==='diari'){st.diari.unshift({})}else{st[l].push({})}save();render();return}
+ if(b.hasAttribute('data-del')){if(!b.classList.contains('sure')){b.classList.add('sure');b.lastChild.textContent='Segur? Torna a tocar';return}st[b.getAttribute('data-del')].splice(+b.getAttribute('data-i'),1);save();render();return}
+ if(b.hasAttribute('data-face')){var d=st.diari[+b.getAttribute('data-face')],j=+b.getAttribute('data-j');d.cara=d.cara===j?null:j;save();render();return}
+ if(b.hasAttribute('data-word')){var d2=st.diari[+b.getAttribute('data-word')],w=b.getAttribute('data-w');if(!d2.par){d2.par=[]}var x=d2.par.indexOf(w);if(x>-1){d2.par.splice(x,1)}else{d2.par.push(w)}save();b.setAttribute('aria-pressed',x<0);return}
+ if(b.id==='qt-exp'){var bl=new Blob([JSON.stringify(st,null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='quadern-del-tutor-copia.json';document.body.appendChild(a);a.click();a.remove();return}
+ if(b.id==='qt-prt'){try{window.print()}catch(x2){}return}
+ if(b.id==='qt-wipe'){if(!b.classList.contains('sure')){b.classList.add('sure');b.lastChild.textContent='Segur? Torna a tocar';return}if(S){S.removeItem(K)}st=load();render();b.classList.remove('sure');b.lastChild.textContent='Esborra-ho tot';return}
+});
+document.getElementById('qt-imp').addEventListener('change',function(e){var f=e.target.files[0];if(!f){return}f.text().then(function(t){try{var d=JSON.parse(t);if(d){if(typeof d==='object'){st=d;if(S){S.setItem(K,JSON.stringify(st))}st=load();render();show('llibre')}}}catch(x){alertBox()}})});
+function alertBox(){document.getElementById('qt-saved').textContent='Aquest fitxer no és una còpia del quadern.'}
+function show(t){var bs=root.querySelectorAll('[data-t]');for(var i=0;i<bs.length;i++){bs[i].setAttribute('aria-selected',bs[i].getAttribute('data-t')===t)}var ps=root.querySelectorAll('.qt-pane');for(var j=0;j<ps.length;j++){ps[j].classList.toggle('on',ps[j].getAttribute('data-p')===t)}}
+render();show('inici');
+})();
+</script>
+</div>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}</script>
+</body></html>
