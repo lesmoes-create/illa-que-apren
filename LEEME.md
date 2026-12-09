@@ -118,3 +118,14 @@ En GitHub, entra en la carpeta (por ejemplo `recursos/354/sessio-02`), pulsa **A
 - Fotos y audios: solo con consentimiento de las personas que aparecen o hablan.
 - Nunca listas de participantes, hojas de firmas ni datos personales.
 - Los audios pesan: GitHub admite archivos de hasta 100 MB. Si un audio pesa más, pásamelo y lo comprimo.
+
+## 6. Quadern del tutor (FEC 365, CCEIP Verge Miracolosa)
+
+Carpeta `recursos/quadern-tutor/`. Es la app del quadern del tutor de la formación «Acció tutorial. Vincles emocionals».
+
+- Dirección: `https://lesmoes-create.github.io/illa-que-apren/recursos/quadern-tutor/`
+- Se rellena en el navegador y se puede instalar en el móvil (Compartir › Añadir a pantalla de inicio). Funciona sin conexión.
+- Los datos se quedan en el dispositivo de cada docente. No se envía nada.
+- PDF en blanco para imprimir: `quadern-del-tutor-A4.pdf` y `quadern-del-tutor-A5.pdf`.
+- Para enlazarla desde el WordPress del CEP: enlace normal o bloque HTML con
+  `<iframe src="https://lesmoes-create.github.io/illa-que-apren/recursos/quadern-tutor/" style="width:100%;height:90vh;border:0"></iframe>`.
