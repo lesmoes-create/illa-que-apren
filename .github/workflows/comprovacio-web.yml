@@ -1,6 +1,7 @@
 # Comprovació setmanal de les webs externes del CEP de Formentera
 # Protocol: /supervisio-web/Protocol_supervisio_web_CEP.md (projecte de Claude)
-# Revisa: aquest repositori (itineraris) i, a cepformentera.github.io, la portada, la web (/web/) i el calendari d'Advent
+# Revisa: la web a cepformentera.cat (portada, /web/, itineraris /illa-que-apren/ i calendari d'Advent).
+# Des del 13-12-2026 les copies de GitHub Pages només redirigeixen a cepformentera.cat.
 # Si una adreça de la llista dona 404, lychee atura tota la comprovació: afegir-ne de noves només quan ja estiguin publicades.
 # No revisa cepformentera.caib.es ni redols.caib.es: des de fora de la xarxa de la Conselleria no responen
 # (inclosos els enllaços antics de la web externa a entrades de 2021 i fec-2xx del WordPress).
@@ -33,9 +34,10 @@ jobs:
             --exclude "cepformentera\.caib\.es"
             --exclude "intranet\.caib\.es"
             "./**/*.html"
-            "https://cepformentera.github.io/"
-            "https://cepformentera.github.io/web/"
-            "https://cepformentera.github.io/calendari-advent-2026/"
+            "https://cepformentera.cat/"
+            "https://cepformentera.cat/web/"
+            "https://cepformentera.cat/illa-que-apren/"
+            "https://cepformentera.cat/calendari-advent-2026/"
           output: ./lychee/out.md
           fail: false
       - name: Textos de prova oblidats
