@@ -1,9 +1,53 @@
-<!doctype html>
-<html lang="ca"><head><meta charset="utf-8">
-<title>El CEP de Formentera ara és a cepformentera.cat</title>
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rúbriques i fulls de control · Illa que aprèn · CEP de Formentera</title>
+<meta name="description" content="Eina comuna del claustre per fer rúbriques, escales de valoració, llistes de control i fulls d'observació a partir del currículum d'infantil i primària de les Illes Balears. Descàrrega en Excel amb els càlculs fets i equivalència per al GestIB. Sense registre i sense desar dades a cap servidor. CEP de Formentera.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eina.css">
 <link rel="canonical" href="https://cepformentera.cat/illa-que-apren/recursos/eina-rubriques/">
-<meta http-equiv="refresh" content="0; url=https://cepformentera.cat/illa-que-apren/recursos/eina-rubriques/">
-<script>location.replace("https://cepformentera.cat/illa-que-apren/recursos/eina-rubriques/"+location.search+location.hash);</script>
-</head><body>
-<p>La web del CEP de Formentera s'ha traslladat a <a href="https://cepformentera.cat/illa-que-apren/recursos/eina-rubriques/">https://cepformentera.cat/illa-que-apren/recursos/eina-rubriques/</a>.</p>
-</body></html>
+</head>
+<body>
+<div class="topbar"><a href="../../index.html#eines">&larr; Illa que aprèn · Eines</a></div>
+<header class="cap">
+  <div class="eye">CEP de Formentera · Eina comuna per al claustre</div>
+  <h1>Rúbriques i fulls de control</h1>
+  <p>Un mateix lloc i un mateix llenguatge per a tot el claustre, faceu servir el que faceu servir després (GestIB, Additio, un quadern o paper). Partiu dels criteris oficials, trieu l'instrument i descarregau-lo ja preparat.</p>
+  <ol class="passes" aria-label="Com funciona">
+    <li><b>1</b> Trieu els criteris</li>
+    <li><b>2</b> Feu l'instrument</li>
+    <li><b>3</b> Imprimiu-lo o descarregau l'Excel</li>
+  </ol>
+  <p class="priv">No cal registrar-se. No es desa res a cap servidor: tot queda en aquest navegador.</p>
+</header>
+
+<main>
+  <section class="panel" id="pas1" aria-labelledby="t1"></section>
+  <section class="panel" id="pas2" aria-labelledby="t2"></section>
+  <section class="panel" id="pas3" aria-labelledby="t3"></section>
+  <section class="panel prev" aria-label="Vista prèvia"><h2 class="ph">Vista prèvia</h2><div id="pv"></div></section>
+  <section class="panel">
+    <details class="nor">
+      <summary><h2>Consulta la normativa d'avaluació</h2><span>Ordre 28/2025 (primària), Ordre 29/2025 (infantil) i Decret 41/2025, amb cerca dins el text oficial</span></summary>
+      <div id="cur" data-mode="nor"></div>
+    </details>
+  </section>
+</main>
+
+<footer class="peu">
+  <p><b>Fonts.</b> Criteris de primària: Decret 41/2025, d'1 d'agost (BOIB núm. 103, de 4/08/2025), Word oficials de la Conselleria. Criteris d'infantil (segon cicle): Decret 40/2025, d'1 d'agost (BOIB núm. 102, de 2/08/2025). Avaluació: Ordre 28/2025 (primària) i Ordre 29/2025 (infantil), de 21 d'octubre (BOIB núm. 140, de 23/10/2025). Per citar o aplicar, val sempre el text publicat al BOIB.</p>
+  <p>CEP de Formentera · Servei de Formació Permanent del Professorat · Govern de les Illes Balears · Llicència CC BY-NC-SA 4.0</p>
+</footer>
+<div id="print" aria-hidden="true"></div>
+
+<script src="dades-curriculum.js"></script>
+<script src="dades-infantil.js"></script>
+<script src="dades-normativa.js"></script>
+<script src="vendor/exceljs.min.js" defer></script>
+<script src="app.js"></script>
+<script src="consulta.js"></script>
+</body>
+</html>

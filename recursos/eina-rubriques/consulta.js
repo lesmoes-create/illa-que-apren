@@ -329,6 +329,11 @@
   /* ---------- marc ---------- */
   function draw() {
     root.replaceChildren();
+    if (root.dataset.mode === 'nor') {
+      /* Mode només normes: els criteris es trien al pas 1 de l'eina. */
+      root.append(el('p', { class: 'intro', text: 'Cerqueu dins el text oficial de les ordres d\'avaluació. Si useu una IA, que respongui amb aquest text al davant i el citi.' }), normes());
+      chips(); drawRes(); return;
+    }
     root.append(
       el('h2', { text: 'Criteris del currículum i normes d\'avaluació' }),
       el('p', { class: 'intro', text: 'Trieu criteris oficials per començar la rúbrica, o consulteu què diu l\'Ordre d\'avaluació. Si useu una IA, que respongui amb el text oficial al davant i no de memòria: aquí podeu preparar-li-ho.' }),
