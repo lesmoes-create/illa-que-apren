@@ -21,6 +21,21 @@
   const OBC = ['c-v', 'c-g', 'c-r'];
   const OBX = ['E3F2E5', 'FFF3C4', 'FBE3E1'];
   const RES = ['IN', 'SU', 'BÉ', 'NT', 'EX'];
+  /* colors per element, com la rúbrica de català de la v1: etiqueta fosca i nivells del més clar al més intens */
+  const PALETTES = [
+    { id: 'blau', nom: 'Blau', d: '12306B', t: ['F1F4FA', 'DCE6F5', 'C3D5EE', 'A8C2E6'] },
+    { id: 'verd', nom: 'Verd', d: '1E5B3A', t: ['EFF6F1', 'D5EADB', 'B7DBC3', '94C8A8'] },
+    { id: 'taronja', nom: 'Taronja', d: '9A4A0B', t: ['FFF4E8', 'FFE0BF', 'FFCB94', 'F7B167'] },
+    { id: 'violeta', nom: 'Violeta', d: '4B2A85', t: ['F4F0FA', 'E2D8F2', 'CDBCE8', 'B49CDB'] },
+    { id: 'turquesa', nom: 'Turquesa', d: '0F6B6B', t: ['EBF6F6', 'CFE8E8', 'AFD8D8', '8CC6C6'] },
+    { id: 'rosa', nom: 'Rosa', d: '8F2557', t: ['FBEFF4', 'F5D5E4', 'EDB8D1', 'E29BBD'] },
+    { id: 'carmesi', nom: 'Carmesí', d: 'A32A2A', t: ['FCEFEF', 'F6D3D3', 'EEB2B2', 'E48F8F'] },
+    { id: 'gris', nom: 'Gris', d: '3C4650', t: ['F3F4F6', 'E1E4E8', 'CCD1D7', 'B3BAC3'] },
+  ];
+  const palOk = (id) => PALETTES.some((p) => p.id === id);
+  const pal = (d) => PALETTES.find((p) => p.id === d.color) || PALETTES[Math.max(0, M.items.indexOf(d)) % PALETTES.length];
+  const nouColor = () => (PALETTES.find((p) => !M.items.some((d) => d.color === p.id)) || PALETTES[M.items.length % PALETTES.length]).id;
+  function posaColors() { M.items.forEach((d, i) => { if (!palOk(d.color)) d.color = PALETTES[i % PALETTES.length].id; }); }
   const CICLE = { 1: 'Primer cicle', 2: 'Segon cicle', 3: 'Tercer cicle' };
 
   /* ---------- utilitats ---------- */
@@ -69,7 +84,8 @@
       m.titol = s(x.titol, 200); m.centre = s(x.centre, 200); m.grup = s(x.subtitol, 200);
       if (Array.isArray(x.nivells) && x.nivells.length === 4) m.n4 = x.nivells.map((v, i) => s(v, 60) || N4[i]);
       const tot = x.dims.reduce((a, d) => a + num(d && d.pes), 0) || 1;
-      m.items = x.dims.slice(0, 20).map((d) => ({ k: '', ref: s(d.ref, 80), codi: '', crit: s(d.crit, 4000), x: [], nom: s(d.nom, 160), pes: Math.round(num(d.pes) / tot * 1000) / 10, descs: [0, 1, 2, 3].map((i) => s(Array.isArray(d.descs) ? d.descs[i] : '', 700)) }));
+      m.items = x.dims.slice(0, 20).map((d) => ({ k: '', ref: s(d.ref, 80), codi: '', crit: s(d.crit, 4000), x: [], nom: s(d.nom, 160), color: palOk(d.color) ? d.color : '', pes: Math.round(num(d.pes) / tot * 1000) / 10, descs: [0, 1, 2, 3].map((i) => s(Array.isArray(d.descs) ? d.descs[i] : '', 700)) }));
+      m.items.forEach((d, i) => { if (!d.color) d.color = PALETTES[i % PALETTES.length].id; });
       return m;
     }
     if (['pri', 'inf'].includes(x.etapa)) m.etapa = x.etapa;
@@ -82,8 +98,9 @@
     if (Array.isArray(x.llindars) && x.llindars.length === 4) m.llindars = x.llindars.map((v) => Math.min(10, num(v)));
     m.items = (Array.isArray(x.items) ? x.items : []).slice(0, 20).map((d) => ({
       k: s(d.k, 40), ref: s(d.ref, 80), codi: s(d.codi, 40), crit: s(d.crit, 4000), x: Array.isArray(d.x) ? d.x.slice(0, 30).map((t) => s(t, 800)) : [],
-      nom: s(d.nom, 160), pes: num(d.pes), descs: [0, 1, 2, 3].map((i) => s(Array.isArray(d.descs) ? d.descs[i] : '', 700)),
+      nom: s(d.nom, 160), color: palOk(d.color) ? d.color : '', pes: num(d.pes), descs: [0, 1, 2, 3].map((i) => s(Array.isArray(d.descs) ? d.descs[i] : '', 700)),
     }));
+    m.items.forEach((d, i) => { if (!d.color) d.color = PALETTES[i % PALETTES.length].id; });
     m.alumnes = s(x.alumnes, 6000);
     return m;
   }
@@ -118,11 +135,24 @@
     return { k, ref: 'CA ' + f.ca.n, codi: gestib(f.ca.n), crit: f.ca.t, x: f.ca.x || [], area: f.ar.an, cic: et === 'inf' ? 'Segon cicle d\'infantil' : CICLE[f.ar.c], nom: curta(f.ca.t, 7), pes: 0, descs: ['', '', '', ''] };
   }
 
+  /* ---------- columna de cada pas: número gran i icona a l'esquerra ---------- */
+  const ICO = {
+    1: '<svg viewBox="0 0 48 48" width="56" height="56" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h20l8 8v28H10z"/><path d="M30 6v8h8"/><path d="M16 22l3 3 6-6"/><path d="M16 32l3 3 6-6"/><path d="M29 23h4M29 33h4"/></svg>',
+    2: '<svg viewBox="0 0 48 48" width="56" height="56" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="9" width="36" height="30" rx="3"/><path d="M6 18h36M18 9v30M26 18v21M34 18v21"/><path d="M10 26h4M10 33h4"/></svg>',
+    3: '<svg viewBox="0 0 48 48" width="56" height="56" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6h20v12"/><rect x="6" y="18" width="36" height="16" rx="3"/><path d="M14 28h20v14H14z"/><path d="M19 34h10M19 38h6"/><circle cx="36" cy="24" r="1.4" fill="currentColor"/></svg>',
+  };
+  const PASNOM = { 1: 'Criteris', 2: 'Instrument', 3: 'Imprimir i descarregar' };
+  function marc(z, n) {
+    const cos = el('div', { class: 'cos' }); cos.append(...Array.from(z.childNodes));
+    const ic = el('div', { class: 'ico' }); ic.innerHTML = ICO[n];
+    z.classList.add('pas'); z.append(el('div', { class: 'lat', 'aria-hidden': 'true' }, el('div', { class: 'pn', text: 'Pas' }), el('div', { class: 'num', text: String(n) }), ic, el('div', { class: 'pl', text: PASNOM[n] })), cos);
+  }
+
   /* ---------- pas 1: criteris ---------- */
   let cerca = '';
   function pas1() {
     const z = $('#pas1'); z.replaceChildren();
-    z.append(el('h2', { id: 't1' }, el('span', { class: 'n', text: '1' }), 'Trieu els criteris d\'avaluació'),
+    z.append(el('h2', { id: 't1' }, 'Trieu els criteris d\'avaluació'),
       el('p', { class: 'sub', text: 'Marqueu els criteris que voleu avaluar. Cada criteri marcat passa a ser un element de l\'instrument. El codi és el mateix que surt al GestIB.' }));
     const seg = el('div', { class: 'seg', role: 'group', 'aria-label': 'Etapa' });
     [['inf', 'Infantil (3-6 anys)'], ['pri', 'Primària']].forEach(([v, t]) => seg.append(el('button', { type: 'button', 'aria-pressed': String(M.etapa === v), text: t, onclick: () => {
@@ -149,7 +179,7 @@
     z.append(el('label', { text: 'Etapa' }), seg,
       el('div', { class: 'row' }, el('div', {}, el('label', { for: 'sel-area', text: 'Àrea' }), sa), el('div', {}, el('label', { for: 'sel-cicle', text: 'Cicle' }), sc), el('div', {}, el('label', { for: 'cerca-ca', text: 'Cerca una paraula (opcional)' }), q)),
       el('div', { id: 'llista-ca' }), el('div', { class: 'triats', id: 'triats', 'aria-live': 'polite' }));
-    llista(); triats();
+    llista(); triats(); marc(z, 1);
   }
   function llista() {
     const z = $('#llista-ca'); z.replaceChildren();
@@ -166,7 +196,7 @@
         const id = 'ca-' + k.replace(/[|.]/g, '-');
         const cb = el('input', { type: 'checkbox', id, checked: M.items.some((it) => it.k === k) });
         cb.addEventListener('change', () => {
-          if (cb.checked) { if (M.items.length >= 20) { cb.checked = false; alert('Màxim 20 elements per instrument.'); return; } M.items.push(itemDeCA(k)); repartPes(); }
+          if (cb.checked) { if (M.items.length >= 20) { cb.checked = false; alert('Màxim 20 elements per instrument.'); return; } M.items.push(Object.assign(itemDeCA(k), { color: nouColor() })); repartPes(); }
           else { M.items = M.items.filter((it) => it.k !== k); repartPes(); }
           save(); triats(); pas2(); preview();
         });
@@ -197,7 +227,7 @@
   }
   function pas2() {
     const z = $('#pas2'); z.replaceChildren();
-    z.append(el('h2', { id: 't2' }, el('span', { class: 'n', text: '2' }), 'Feu l\'instrument'),
+    z.append(el('h2', { id: 't2' }, 'Feu l\'instrument'),
       el('p', { class: 'sub', text: 'Trieu quin instrument us convé. Cada un serveix per a una cosa: no cal fer rúbriques de tot.' }));
     const tp = el('div', { class: 'tipus', role: 'radiogroup', 'aria-label': 'Tipus d\'instrument' });
     Object.entries(TIPUS).forEach(([k, t]) => {
@@ -206,7 +236,7 @@
       r.addEventListener('change', () => { M.tipus = k; save(); pas2(); preview(); pas3(); });
       tp.append(el('div', {}, r, el('label', { for: id }, el('b', { text: t.nom }), el('span', { text: t.quan }))));
     });
-    z.append(tp);
+    z.append(tp, galeria());
     if (M.tipus === 'rubrica') z.append(el('p', { class: 'note', text: 'Per als dictats, Miguel Ángel Tirado desaconsella la rúbrica: els errors es marquen damunt el text i l\'alumne treballa amb ells. Per a la lectura en veu alta i les exposicions orals proposa una escala de valoració (acta de la reunió amb el CEP, 11/12/2026).' }));
     if (M.etapa === 'inf' && M.tipus !== 'obs') z.append(el('p', { class: 'warn', text: 'A infantil els resultats s\'expressen en termes qualitatius (Ordre 29/2025, art. 8.3 i 9.3). L\'eina no hi calcula notes.' }));
 
@@ -236,9 +266,9 @@
     const tp2 = numeric() ? totalPes() : 100;
     if (numeric() && M.items.length && Math.abs(tp2 - 100) > 0.05) z.append(el('p', { class: 'warn', text: 'Els pesos sumen ' + fmt(tp2) + ' %. Han de sumar 100 %.' }));
     z.append(el('div', { class: 'actions' },
-      el('button', { type: 'button', text: '+ Afegeix un element sense criteri', onclick: () => { if (M.items.length >= 20) return; M.items.push({ k: '', ref: '', codi: '', crit: '', x: [], nom: '', pes: 0, descs: ['', '', '', ''] }); repartPes(); save(); pas2(); preview(); } }),
+      el('button', { type: 'button', text: '+ Afegeix un element sense criteri', onclick: () => { if (M.items.length >= 20) return; M.items.push({ k: '', ref: '', codi: '', crit: '', x: [], nom: '', color: nouColor(), pes: 0, descs: ['', '', '', ''] }); repartPes(); save(); pas2(); preview(); } }),
       numeric() ? el('button', { type: 'button', text: 'Reparteix els pesos a parts iguals', onclick: () => { repartPes(); save(); pas2(); preview(); } }) : null,
-      el('button', { type: 'button', text: 'Carrega un exemple…', onclick: exemples }),
+      el('button', { type: 'button', text: 'Mira els exemples', onclick: () => { const g = $('#galeria'); if (g) { g.open = true; g.scrollIntoView({ behavior: 'smooth', block: 'start' }); } } }),
       el('button', { type: 'button', text: 'Comença de nou', onclick: () => { if (!confirm('S\'esborrarà l\'instrument d\'aquest navegador. Si el voleu guardar, primer descarregau-lo (pas 3). Continuar?')) return; const e = M.etapa; M = buit(); M.etapa = e; if (e === 'inf') { M.area = INF[0].a; M.tipus = 'obs'; } save(); tot(); } })));
 
     // prompt per a la IA
@@ -253,9 +283,11 @@
       } }), cp), out, msg));
 
     if (numeric()) z.append(equivalencies());
+    marc(z, 2);
   }
   function itemBox(d, k) {
-    const box = el('div', { class: 'item', style: M.tipus === 'obs' ? 'border-left-color:var(--v)' : '' });
+    const P = pal(d);
+    const box = el('div', { class: 'item', style: 'border-left-color:#' + P.d });
     const mv = (dir) => { const j = k + dir; [M.items[k], M.items[j]] = [M.items[j], M.items[k]]; save(); pas2(); preview(); };
     box.append(el('div', { class: 'top' },
       el('strong', {}, 'Element ' + (k + 1) + ' ', d.codi ? el('span', { class: 'codi', text: d.codi }) : null, d.ref ? el('span', { class: 'codi alt', text: d.ref }) : null),
@@ -269,9 +301,12 @@
     if (!d.k) r.append(field('Referent (opcional)', d.ref, (v) => { d.ref = v; d.codi = /^CA\s*\d+\.\d+$/i.test(v.trim()) ? gestib(v.trim().replace(/^CA\s*/i, '')) : ''; }, { ph: 'CA 2.1' }));
     if (numeric()) r.append(el('div', { style: 'max-width:150px;min-width:120px' }, field('Pes (%)', d.pes, (v) => { d.pes = num(v); }, { type: 'number', step: '0.5', min: 0, max: 100, after: avisPes })));
     box.append(r);
+    const sw = el('div', { class: 'sw', role: 'group', 'aria-label': 'Color de l\'element ' + (k + 1) }, el('span', { text: 'Color' }));
+    PALETTES.forEach((p) => sw.append(el('button', { type: 'button', class: 'c', style: 'background:#' + p.d, title: p.nom, 'aria-label': p.nom, 'aria-pressed': String(P.id === p.id), onclick: () => { d.color = p.id; save(); pas2(); preview(); } })));
+    box.append(sw);
     if (M.tipus === 'rubrica') {
       const g = el('div', { class: 'descs' });
-      d.descs.forEach((t, i) => g.append(field((i + 1) + ' · ' + (M.n4[i] || ''), t, (v) => { d.descs[i] = v; }, { area: true, rows: 3 })));
+      d.descs.forEach((t, i) => { const f = field((i + 1) + ' · ' + (M.n4[i] || ''), t, (v) => { d.descs[i] = v; }, { area: true, rows: 3 }); const ta = f.querySelector('textarea'); if (ta) ta.style.background = '#' + P.t[i]; g.append(f); });
       box.append(g);
     } else if (M.tipus === 'escala') {
       box.append(field('Què s\'ha de mirar (opcional, una línia)', d.descs[0], (v) => { d.descs[0] = v; }, { ph: 'Per exemple: respecta els punts i les comes i canvia el to a les preguntes' }));
@@ -331,16 +366,33 @@
   }
 
   /* ---------- exemples ---------- */
-  function exemples() {
-    const box = $('#pas2');
-    let d = box.querySelector('.exs'); if (d) { d.remove(); return; }
-    d = el('div', { class: 'sortides exs' });
-    const ex = (t, s, f) => d.append(el('div', { class: 'sortida' }, el('b', { text: t }), el('span', { text: s }), el('button', { type: 'button', text: 'Carrega aquest exemple', onclick: () => { if (M.items.length && !confirm('Se substituirà l\'instrument actual. Continuar?')) return; M = neteja(f()); save(); tot(); $('#pas2').scrollIntoView(); } })));
-    ex('Escala de lectura en veu alta', 'Segon cicle de primària, català, CA 7.1. Quatre elements de l\'1 al 4.', exLectura);
-    ex('Rúbrica d\'escriptura', 'Primer cicle de primària, català, CA 5.1 i 9.2. Esborrany de la FeC 355 per comentar al cicle.', exEscriptura);
-    ex('Full d\'observació d\'infantil', 'Comunicació i representació de la realitat, CA 3.1 i 4.2. Assolit, en procés, no assolit.', exInfantil);
-    d.append(el('p', { class: 'note', style: 'grid-column:1/-1', text: 'Són exemples per començar, no instruments acordats. L\'equip de cicle els ha de revisar i, si pot, validar (vegeu el full «Doble correcció» de l\'Excel).' }));
-    box.querySelector('.actions').after(d);
+  let galObert = null;
+  const EXS = [
+    { tp: 'rubrica', t: 'Rúbrica d\'escriptura', s: 'Primer cicle, català, CA 5.1 i 9.2. Cinc elements amb quatre nivells descrits, cada un d\'un color.', f: () => exEscriptura() },
+    { tp: 'escala', t: 'Escala de lectura en veu alta', s: 'Segon cicle, català, CA 7.1. Quatre elements de l\'1 al 4, per marcar mentre l\'alumne llegeix.', f: () => exLectura() },
+    { tp: 'llista', t: 'Llista de control: revisa el text', s: 'Segon cicle, català, CA 5.1 i 9.2. Sis comprovacions: ho fa, ho intenta o encara no.', f: () => exLlista() },
+    { tp: 'obs', t: 'Full d\'observació d\'infantil', s: 'P5, Comunicació i representació de la realitat, CA 3.1 i 4.2. Assolit, en procés o no assolit.', f: () => exInfantil() },
+  ];
+  function galeria() {
+    const d = el('details', { class: 'galeria', id: 'galeria', open: galObert == null ? !M.items.length : galObert }, el('summary', {}, el('b', { text: 'Un exemple de cada instrument' }), el('span', { text: 'Obriu-ne un i canviau el que vulgueu' })));
+    const g = el('div', { class: 'exs' });
+    EXS.forEach((x, n) => {
+      const cols = el('div', { class: 'mini mini-' + x.tp, 'aria-hidden': 'true' });
+      const files = x.tp === 'obs' ? 4 : x.tp === 'llista' ? 4 : x.tp === 'escala' ? 4 : 5;
+      for (let r = 0; r < files; r++) {
+        const P = PALETTES[r % PALETTES.length]; const row = el('div', { class: 'mr' }, el('i', { style: 'background:#' + P.d }));
+        if (x.tp === 'rubrica') P.t.forEach((c) => row.append(el('i', { style: 'background:#' + c })));
+        else if (x.tp === 'escala') [0, 1, 2, 3].forEach((c) => row.append(el('i', { class: 'o', style: 'background:#' + P.t[c] + ';color:#' + P.d })));
+        else if (x.tp === 'llista') [0, 1, 2].forEach(() => row.append(el('i', { class: 'q', style: 'background:#' + P.t[1] + ';color:#' + P.d })));
+        else ['var(--vbg)', 'var(--gbg)', 'var(--rbg)'].forEach((c) => row.append(el('i', { class: 'q', style: 'background:' + c })));
+        cols.append(row);
+      }
+      g.append(el('div', { class: 'ex' }, el('span', { class: 'tag', text: TIPUS[x.tp].nom }), cols, el('b', { text: x.t }), el('span', { class: 'ds', text: x.s }),
+        el('button', { type: 'button', class: n === 0 ? 'pri' : '', text: 'Obre aquest exemple', onclick: () => { if (M.items.length && !confirm('Se substituirà l\'instrument actual. Continuar?')) return; M = neteja(x.f()); save(); tot(); $('#items').scrollIntoView({ behavior: 'smooth', block: 'start' }); } })));
+    });
+    d.append(g, el('p', { class: 'note', text: 'Són exemples per començar, no instruments acordats. L\'equip de cicle els ha de revisar i, si pot, validar (vegeu el full «Doble correcció» de l\'Excel).' }));
+    d.addEventListener('toggle', () => { galObert = d.open; });
+    return d;
   }
   const conCA = (k, o) => Object.assign(itemDeCA(k), o);
   function exLectura() {
@@ -360,6 +412,17 @@
       conCA(a, { nom: 'Presentació', pes: 20, descs: ['El text és difícil de llegir o desordenat.', 'Es llegeix amb esforç: espais, línies o marges irregulars.', 'Presentació clara, neta i ordenada.', 'Presentació clara, neta i ordenada, i la cuida per iniciativa pròpia.'] }),
       conCA(a, { nom: 'Producció a partir de pautes', pes: 30, descs: ['No arriba a produir un text, o només còpia.', 'Produeix frases soltes seguint la pauta amb ajuda.', 'Produeix un text coherent que segueix la pauta i comunica el que es demana.', 'El text és coherent, comunica amb claredat i va més enllà de la pauta.'] }),
       conCA(b, { nom: 'Revisió acompanyada', pes: 10, descs: ['No revisa.', 'Revisa només si el mestre li ho indica pas a pas.', 'Revisa amb una pauta i corregeix algun error.', 'Revisa i corregeix amb la pauta i en proposa de pròpia.'] }),
+    ] };
+  }
+  function exLlista() {
+    const a = 'pri|cat|2|5.1', b = 'pri|cat|2|9.2';
+    return { v: 2, etapa: 'pri', area: 'cat', cicle: 2, tipus: 'llista', llista3: true, titol: 'Revisa el teu text', centre: '', grup: '4t', tasca: 'Revisió d\'un text propi abans de passar-lo en net', items: [
+      conCA(a, { nom: 'El text té un títol que diu de què va.', pes: 15 }),
+      conCA(a, { nom: 'Comença cada frase amb majúscula.', pes: 15 }),
+      conCA(a, { nom: 'Posa punt al final de cada frase.', pes: 15 }),
+      conCA(a, { nom: 'Separa en paràgrafs l\'inici, el desenvolupament i el final.', pes: 20 }),
+      conCA(b, { nom: 'Rellegeix el text sencer abans de donar-lo.', pes: 15 }),
+      conCA(b, { nom: 'Corregeix les paraules de les quals dubta amb el diccionari o el mur de paraules.', pes: 20 }),
     ] };
   }
   function exInfantil() {
@@ -390,9 +453,10 @@
     const tb = el('tbody');
     if (!M.items.length) tb.append(el('tr', {}, el('td', { colspan: ns.length + 2, class: 'buit', text: 'Encara no hi ha elements.' })));
     M.items.forEach((d) => {
-      const tr = el('tr', {}, el('td', { class: 'el' }, el('b', { text: d.nom || '(sense nom)' }), el('small', { text: [refTxt(d), numeric() ? 'Pes ' + fmt(num(d.pes)) + ' %' : ''].filter(Boolean).join(' · ') }), M.tipus === 'escala' && d.descs[0] ? el('div', { text: d.descs[0] }) : null));
-      if (M.tipus === 'rubrica') d.descs.forEach((x) => tr.append(el('td', {}, el('div', { class: x ? '' : 'buit', text: x || '…' }), el('div', { style: 'text-align:right;font-size:15px', text: '○' }))));
-      else { ns.forEach((n, i) => tr.append(el('td', { class: 'mk ' + (M.tipus === 'obs' ? OBC[i] : ''), text: M.tipus === 'escala' ? '○' : '□' }))); tr.append(el('td', {})); }
+      const P = pal(d);
+      const tr = el('tr', {}, el('td', { class: 'el pint', style: 'background:#' + P.d + ';color:#fff' }, el('b', { text: d.nom || '(sense nom)' }), el('small', { text: [refTxt(d), numeric() ? 'Pes ' + fmt(num(d.pes)) + ' %' : ''].filter(Boolean).join(' · ') }), M.tipus === 'escala' && d.descs[0] ? el('div', { text: d.descs[0] }) : null));
+      if (M.tipus === 'rubrica') d.descs.forEach((x, i) => tr.append(el('td', { style: 'background:#' + P.t[i] }, el('div', { class: x ? '' : 'buit', text: x || '…' }), el('div', { style: 'text-align:right;font-size:16px;font-weight:700;color:#' + P.d, text: '○' }))));
+      else { ns.forEach((n, i) => tr.append(el('td', { class: 'mk ' + (M.tipus === 'obs' ? OBC[i] : ''), style: M.tipus === 'obs' ? null : 'background:#' + P.t[M.tipus === 'escala' ? i : 1] + ';color:#' + P.d, text: M.tipus === 'escala' ? '○' : '□' }))); tr.append(el('td', { style: M.tipus === 'obs' ? null : 'background:#' + P.t[0] })); }
       tb.append(tr);
     });
     t.append(tb); s.append(t);
@@ -410,7 +474,7 @@
     const llegenda = M.tipus === 'rubrica' || M.tipus === 'escala' ? ns.map((n, i) => (i + 1) + ' = ' + n).join(' · ') : ns.map((n) => sigla(n) + ' = ' + n).join(' · ');
     s.append(el('div', { class: 'dades' }, el('span', { text: 'Data:' }), el('span', { text: 'Docent:' }), el('b', { style: 'border:0', text: 'Escriviu: ' + llegenda })));
     const t = el('table', { class: 't grup' }); const hr = el('tr', {}, el('th', { text: M.etapa === 'inf' ? 'Infant' : 'Alumne/a' }));
-    M.items.forEach((d, i) => hr.append(el('th', { text: (i + 1) + '. ' + curta(d.nom || 'Element', 6) + (d.codi ? ' (' + d.codi + ')' : '') })));
+    M.items.forEach((d, i) => hr.append(el('th', { style: 'background:#' + pal(d).d, text: (i + 1) + '. ' + curta(d.nom || 'Element', 6) + (d.codi ? ' (' + d.codi + ')' : '') })));
     if (numeric()) hr.append(el('th', { text: 'Resultat' }));
     hr.append(el('th', { text: 'Observacions' }));
     t.append(el('thead', {}, hr));
@@ -429,7 +493,7 @@
   /* ---------- pas 3: sortides ---------- */
   function pas3() {
     const z = $('#pas3'); z.replaceChildren();
-    z.append(el('h2', { id: 't3' }, el('span', { class: 'n', text: '3' }), 'Imprimiu-lo o descarregau-lo'),
+    z.append(el('h2', { id: 't3' }, 'Imprimiu-lo o descarregau-lo'),
       el('p', { class: 'sub', text: 'Trieu el que us va bé. Tot surt amb els mateixos noms i codis, faceu servir el programa que faceu servir.' }));
     const ta = el('textarea', { id: 'alumnes', rows: 4, placeholder: 'Un nom per línia. Podeu copiar la columna de noms del GestIB o de l\'Additio.' });
     ta.value = M.alumnes; ta.addEventListener('input', () => { M.alumnes = ta.value; save(); });
@@ -446,6 +510,7 @@
     o('Compartir amb el cicle', 'Deseu l\'instrument en un fitxer i compartiu-lo (Drive del centre, correu). Qui l\'obri aquí el tendrà igual.', el('div', { class: 'actions', style: 'margin:0' }, btn('Desa l\'instrument', () => baixa(nomFitxer() + '.json', JSON.stringify(Object.assign({}, M, { alumnes: '' }), null, 1), 'application/json')), obre()));
     z.append(g, msg);
     z.append(el('p', { class: 'note', text: 'GestIB: no importa instruments des d\'un fitxer. Al full «Per al GestIB» de l\'Excel hi ha el valor de cada criteri, amb el mateix codi (CE 00 · CA 00), per copiar-lo. Additio: el text es pot enganxar a l\'opció de crear rúbriques amb IA; no hem comprovat cap altre format d\'importació.' }));
+    marc(z, 3);
   }
   function obre() {
     const f = el('input', { type: 'file', accept: '.json,application/json', style: 'display:none' });
@@ -533,7 +598,10 @@
     const r1 = w1.getRow(4); capI.forEach((t, i) => { const c = r1.getCell(i + 1); c.value = t; head(c); }); r1.height = 30;
     M.items.forEach((d, j) => {
       const vals = [d.nom, d.codi, d.ref].concat(num_ ? [num(d.pes)] : []).concat(M.tipus === 'rubrica' ? d.descs : M.tipus === 'escala' ? [d.descs[0]] : []).concat([d.crit]);
-      const r = w1.getRow(5 + j); vals.forEach((v, i) => { const c = r.getCell(i + 1); c.value = v; c.alignment = { wrapText: true, vertical: 'top' }; c.border = brd; if (i === 0) { c.font = { bold: true, color: { argb: NAVY } }; c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: SOFT } }; } });
+      const P = pal(d), d0 = num_ ? 4 : 3;
+      const r = w1.getRow(5 + j); vals.forEach((v, i) => { const c = r.getCell(i + 1); c.value = v; c.alignment = { wrapText: true, vertical: 'top' }; c.border = brd;
+        if (i === 0) { c.font = { bold: true, color: { argb: 'FFFFFFFF' } }; c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF' + P.d } }; }
+        else if (M.tipus === 'rubrica' && i >= d0 && i < d0 + 4) c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF' + P.t[i - d0] } }; });
     });
     capI.forEach((t, i) => { w1.getColumn(i + 1).width = i === 0 ? 26 : i === 1 ? 16 : i === 2 ? 10 : t === 'Pes (%)' ? 8 : 40; });
 
@@ -562,7 +630,7 @@
     w2.getCell('A3').value = leg; w2.getCell('A3').font = { italic: true, color: { argb: 'FF3F4F73' } };
     const rH = w2.getRow(4); const rP = w2.getRow(5);
     rH.getCell(1).value = M.etapa === 'inf' ? 'Infant' : 'Alumne/a'; head(rH.getCell(1)); rP.getCell(1).value = num_ ? 'Pes (%)' : ''; rP.getCell(1).font = { bold: true };
-    M.items.forEach((d, j) => { const c = rH.getCell(2 + j); c.value = (d.codi ? d.codi + '\n' : '') + (d.nom || 'Element ' + (j + 1)); head(c); if (num_) { rP.getCell(2 + j).value = num(d.pes); rP.getCell(2 + j).font = { bold: true }; } w2.getColumn(2 + j).width = 16; });
+    M.items.forEach((d, j) => { const c = rH.getCell(2 + j); c.value = (d.codi ? d.codi + '\n' : '') + (d.nom || 'Element ' + (j + 1)); head(c); c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF' + pal(d).d } }; if (num_) { rP.getCell(2 + j).value = num(d.pes); rP.getCell(2 + j).font = { bold: true }; } w2.getColumn(2 + j).width = 16; });
     rH.height = 60;
     const cN = 2 + nItems, cR = 3 + nItems, cO = num_ ? 4 + nItems : 2 + nItems;
     if (num_) { rH.getCell(cN).value = 'Nota (0-10)'; head(rH.getCell(cN)); rH.getCell(cR).value = 'Resultat'; head(rH.getCell(cR)); w2.getColumn(cN).width = 11; w2.getColumn(cR).width = 10; }
@@ -662,7 +730,7 @@
   }
 
   /* ---------- arrencada ---------- */
-  function tot() { pas1(); pas2(); pas3(); preview(); }
+  function tot() { posaColors(); pas1(); pas2(); pas3(); preview(); }
   load();
   if (M.etapa === 'inf' && !INF.some((x) => x.a === M.area)) M.area = INF[0].a;
   tot();
